@@ -1,4 +1,4 @@
-name: Publish
+name: Stage npm release
 on:
   workflow_dispatch:
 permissions:
@@ -25,6 +25,6 @@ jobs:
       - run: npm run build
       - run: npm test
       - run: npm pack --dry-run
-      - run: npm publish --access public --provenance --ignore-scripts
+      - run: npm stage publish --access public --provenance --ignore-scripts
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
