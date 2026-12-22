@@ -1,0 +1,257 @@
+{
+  "name": "Turn a YouTube transcript into a timestamped Markdown draft with ReachSocial",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "id": "ad17be89-2bce-5b95-9c2a-210eb3ecb858",
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "name": "Edit inputs",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"video\": \"https://www.youtube.com/watch?v=jNQXAC9IVRw\",\n  \"title\": \"What happens at the zoo\",\n  \"keyword\": \"zoo visit\"\n}",
+        "options": {}
+      },
+      "id": "7f2f671c-d169-58ee-8dfd-e254d56a84bb",
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "name": "Prepare requests",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const config = $input.first().json;\nconst inputs = [{url:config.video.trim()}];\nif (!inputs.length || inputs.length > 10) throw new Error('Provide 1 to 10 distinct inputs per run.');\nreturn inputs.map(input => ({json: {input}, pairedItem: {item: 0}}));"
+      },
+      "id": "0452f356-5202-5033-8740-0b74508510c8",
+      "position": [
+        450,
+        300
+      ]
+    },
+    {
+      "name": "Generate request keys",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "parameters": {
+        "action": "generate",
+        "encodingType": "uuid",
+        "dataPropertyName": "requestKey"
+      },
+      "id": "2e66a544-0773-5fb9-913b-dd1a097d8e6d",
+      "position": [
+        685,
+        300
+      ]
+    },
+    {
+      "name": "Get transcript",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "POST",
+        "url": "https://reachsocial.dev/v1/account/execute/youtube.transcript",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Maximum-Credits",
+              "value": "0"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $json.requestKey }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.input }}",
+        "options": {
+          "timeout": 90000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 2000
+            }
+          },
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "0aec1270-9452-52db-be04-b2696393eb32",
+      "position": [
+        920,
+        300
+      ],
+      "retryOnFail": false
+    },
+    {
+      "name": "Prepare Markdown draft",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const results = $input.all().map(({json}) => {\n  if (json.status !== 'success' || !json.data) throw new Error('Check the saved request key and recover the original request before trying again.');\n  return json.data;\n});\nconst {title,keyword} = $('Edit inputs').first().json;\nconst t = results[0].transcript;\nconst clean = text => String(text).replace(/[\\r\\n]+/g,' ').replace(/[<>]/g,'').replace(/([\\\\`*_{}\\[\\]()#+!|])/g,'\\\\$1').trim();\nif (!t?.segments?.length) throw new Error('No captions were returned.');\nconst source = String(t.canonical_url);\nif (!/^https:\\/\\/(www\\.)?(youtube\\.com|youtu\\.be)\\//.test(source)) throw new Error('Unexpected source URL.');\nconst sections = new Map();\nfor(const s of t.segments) {\n  const chapter = Math.floor(s.start_ms/120000)*120;\n  if(!sections.has(chapter)) sections.set(chapter, []);\n  sections.get(chapter).push(clean(s.text));\n}\nconst excerpt = clean(t.segments.slice(0,5).map(s=>s.text).join(' ')).slice(0,150);\nconst lines = ['# '+clean(title),'','Target phrase — '+clean(keyword),'','Suggested description — '+excerpt,'','[Original video]('+encodeURI(source)+')','','## In brief','', '> '+excerpt,''];\nfor (const [seconds,parts] of sections) {\n const excerptHeading=parts.join(' ').split(/\\s+/).slice(0,8).join(' ');\n const link=encodeURI(source)+(source.includes('?')?'&':'?')+'t='+seconds+'s';\n lines.push('## '+excerptHeading,'','[Watch at '+Math.floor(seconds/60)+':00]('+link+')','');\n for(let i=0;i<parts.length;i+=8) lines.push('> '+parts.slice(i,i+8).join(' '),'');\n}\nreturn [{json:{draft:lines.join('\\n')}}];"
+      },
+      "id": "8458c16d-edde-5880-843d-464b5a4d8fcf",
+      "position": [
+        1160,
+        300
+      ]
+    },
+    {
+      "name": "Download draft",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "draft",
+        "options": {
+          "fileName": "youtube-to-seo-blog-post.md"
+        }
+      },
+      "id": "4a818ff4-f403-594f-ae6e-5fd7b77d3daf",
+      "position": [
+        1390,
+        300
+      ]
+    },
+    {
+      "name": "Guide 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 1. Choose your inputs\nSupply a video with captions and permission to reuse it. Enter a title and target phrase for the editorial draft. Check every quotation before publication. Open **Edit inputs** and replace the sample values. Run manually.",
+        "width": 650,
+        "height": 195,
+        "color": 5
+      },
+      "id": "96b4f017-72cb-59cb-817c-aaf9b12b77e5",
+      "position": [
+        -80,
+        0
+      ]
+    },
+    {
+      "name": "Guide 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 2. Connect ReachSocial\nCreate a key at [ReachSocial](https://reachsocial.dev/app). In **Get transcript**, choose a Header Auth credential with name `Authorization` and value `Bearer YOUR_KEY`. Only free calls are allowed.",
+        "width": 550,
+        "height": 195,
+        "color": 4
+      },
+      "id": "c9b2cf72-99ae-5f21-8c81-d2d2d4dfd7e5",
+      "position": [
+        600,
+        0
+      ]
+    },
+    {
+      "name": "Guide 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 3. Review the output\nDownload the file from the final node. If interrupted, save the UUID from **Generate request keys** and use account recovery. Restarting generates new keys and can consume additional free calls.",
+        "width": 530,
+        "height": 195,
+        "color": 6
+      },
+      "id": "0f8cbab7-ea08-5e52-8fb4-90458eb47f32",
+      "position": [
+        1170,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Edit inputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit inputs": {
+      "main": [
+        [
+          {
+            "node": "Prepare requests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare requests": {
+      "main": [
+        [
+          {
+            "node": "Generate request keys",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate request keys": {
+      "main": [
+        [
+          {
+            "node": "Get transcript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get transcript": {
+      "main": [
+        [
+          {
+            "node": "Prepare Markdown draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Markdown draft": {
+      "main": [
+        [
+          {
+            "node": "Download draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

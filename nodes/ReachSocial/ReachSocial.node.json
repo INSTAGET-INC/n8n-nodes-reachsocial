@@ -1,0 +1,15 @@
+{
+	"node": "n8n-nodes-reachsocial.reachSocial",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content", "Analytics"],
+	"resources": {
+		"credentialDocumentation": [
+			{ "url": "https://github.com/INSTAGET-INC/n8n-nodes-reachsocial#credentials" }
+		],
+		"primaryDocumentation": [
+			{ "url": "https://github.com/INSTAGET-INC/n8n-nodes-reachsocial#operations" },
+			{ "url": "https://reachsocial.dev/docs/api" }
+		]
+	}
+}

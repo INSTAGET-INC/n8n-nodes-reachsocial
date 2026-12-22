@@ -1,0 +1,227 @@
+{
+  "name": "ReachSocial node example — compare Instagram followers",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "id": "7f12b754-fdcf-5196-9830-27d58ec64629",
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "name": "Edit inputs",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"accounts\": [\n    \"instagram\",\n    \"natgeo\"\n  ]\n}",
+        "options": {}
+      },
+      "id": "444c4cb3-388b-513f-bdbe-9aded2924797",
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "name": "Prepare requests",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const config = $input.first().json;\nconst inputs = [...new Set(config.accounts.map(value => value.trim().replace(/^@/, '').toLowerCase()))].map(handle => {\n  if (!/^[a-z0-9._]{1,30}$/.test(handle)) throw new Error('Use a public account handle without a URL.');\n  return {url: 'https://www.instagram.com/' + handle + '/'};\n});\nif (!inputs.length || inputs.length > 10) throw new Error('Provide 1 to 10 distinct inputs per run.');\nreturn inputs.map(input => ({json: {input}, pairedItem: {item: 0}}));"
+      },
+      "id": "0d0a13f8-70bd-5bab-b7eb-5dad045adf57",
+      "position": [
+        450,
+        300
+      ]
+    },
+    {
+      "name": "Generate request keys",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "parameters": {
+        "action": "generate",
+        "encodingType": "uuid",
+        "dataPropertyName": "requestKey"
+      },
+      "id": "682bd54e-421c-5d6a-b170-3afc63736a88",
+      "position": [
+        685,
+        300
+      ]
+    },
+    {
+      "name": "Get public profiles",
+      "type": "n8n-nodes-reachsocial.reachSocial",
+      "typeVersion": 1,
+      "parameters": {
+        "resource": "instagram",
+        "operation": "profile",
+        "url": "={{ $json.input.url }}",
+        "requestKey": "={{ $json.requestKey }}",
+        "allowPaidCredits": false
+      },
+      "id": "5b4996e9-aae3-5889-bf4e-8db1afc5d1b2",
+      "position": [
+        920,
+        300
+      ],
+      "retryOnFail": false
+    },
+    {
+      "name": "Rank by followers",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const results = $input.all().map(({json}) => {\n  if (json.status !== 'success' || !json.data) throw new Error('Check the saved request key and recover the original request before trying again.');\n  return json.data;\n});\nconst rows = results.map(({profile:p}) => ({\n  handle:p.handle, name:p.display_name, followers:p.counts.followers, following:p.counts.following,\n  posts:p.counts.content, verified:p.verified, url:p.canonical_url, observed_at:new Date().toISOString()\n})).sort((a,b)=>(b.followers ?? -1)-(a.followers ?? -1));\nif (!rows.length) throw new Error('No matching public items were returned.');\nconst safeCell = value => typeof value === 'string' && /^[\\s\\u0000-\\u001f]*[=+@-]/.test(value) ? \"'\" + value : value ?? '';\nreturn rows.map(row => ({json: Object.fromEntries(Object.entries(row).map(([name, value]) => [name, safeCell(value)]))}));"
+      },
+      "id": "30316d05-3832-5058-a6e5-2f21be01e0bb",
+      "position": [
+        1160,
+        300
+      ]
+    },
+    {
+      "name": "Download CSV",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "parameters": {
+        "operation": "csv",
+        "options": {
+          "fileName": "instagram-competitor-tracker.csv",
+          "headerRow": true
+        }
+      },
+      "id": "2e8b2d6d-f23e-5081-8d1b-86fb728f3b82",
+      "position": [
+        1390,
+        300
+      ]
+    },
+    {
+      "name": "Guide 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 1. Choose your inputs\nUse public handles to create a follower leaderboard. Compare dated exports to track changes. Open **Edit inputs** and replace the sample values. Run manually.",
+        "width": 650,
+        "height": 195,
+        "color": 5
+      },
+      "id": "f173ea30-32df-5d89-bd96-3006b1c9b9ae",
+      "position": [
+        -80,
+        0
+      ]
+    },
+    {
+      "name": "Guide 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 2. Connect ReachSocial\nInstall n8n-nodes-reachsocial and choose your ReachSocial API credential in **Get public profiles**. Leave paid credits off.",
+        "width": 550,
+        "height": 195,
+        "color": 4
+      },
+      "id": "92b040c0-92eb-5a21-975a-21e61130d180",
+      "position": [
+        600,
+        0
+      ]
+    },
+    {
+      "name": "Guide 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 3. Review the output\nDownload the file from the final node. If interrupted, save the UUID from **Generate request keys** and use account recovery. Restarting generates new keys and can consume additional free calls.",
+        "width": 530,
+        "height": 195,
+        "color": 6
+      },
+      "id": "8aab5ca8-a78a-50d8-a10a-8fe89aca2045",
+      "position": [
+        1170,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Edit inputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit inputs": {
+      "main": [
+        [
+          {
+            "node": "Prepare requests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare requests": {
+      "main": [
+        [
+          {
+            "node": "Generate request keys",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate request keys": {
+      "main": [
+        [
+          {
+            "node": "Get public profiles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get public profiles": {
+      "main": [
+        [
+          {
+            "node": "Rank by followers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rank by followers": {
+      "main": [
+        [
+          {
+            "node": "Download CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

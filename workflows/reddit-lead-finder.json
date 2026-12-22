@@ -1,0 +1,257 @@
+{
+  "name": "Review Reddit discussions for buying intent with ReachSocial",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "id": "7a0ea986-1117-5334-ba3a-671afe948a36",
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "name": "Edit inputs",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"queries\": [\n    \"looking for workflow automation\"\n  ]\n}",
+        "options": {}
+      },
+      "id": "af5f2672-2d95-5922-bdc0-1ee1c2e4b5cf",
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "name": "Prepare requests",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const config = $input.first().json;\nconst inputs = [...new Set(config.queries.map(q=>q.trim()).filter(Boolean))].map(query=>{\n  if (query.length>300) throw new Error('Keep each query within 300 characters.');\n  return {query};\n});\nif (!inputs.length || inputs.length > 10) throw new Error('Provide 1 to 10 distinct inputs per run.');\nreturn inputs.map(input => ({json: {input}, pairedItem: {item: 0}}));"
+      },
+      "id": "90de4def-752d-514e-88f8-5227b9bae77c",
+      "position": [
+        450,
+        300
+      ]
+    },
+    {
+      "name": "Generate request keys",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "parameters": {
+        "action": "generate",
+        "encodingType": "uuid",
+        "dataPropertyName": "requestKey"
+      },
+      "id": "9edfa975-8abb-5a37-a104-9a09b8dab508",
+      "position": [
+        685,
+        300
+      ]
+    },
+    {
+      "name": "Search public discussions",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "POST",
+        "url": "https://reachsocial.dev/v1/account/execute/reddit.search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Maximum-Credits",
+              "value": "0"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $json.requestKey }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.input }}",
+        "options": {
+          "timeout": 90000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 2000
+            }
+          },
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "fafb9108-d238-5ed1-9a15-11cb0370d3b3",
+      "position": [
+        920,
+        300
+      ],
+      "retryOnFail": false
+    },
+    {
+      "name": "Prioritize discussions",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const results = $input.all().map(({json}) => {\n  if (json.status !== 'success' || !json.data) throw new Error('Check the saved request key and recover the original request before trying again.');\n  return json.data;\n});\nconst unique = new Map();\nfor(const post of results.flatMap(r=>r.items)) {\n  if (!post.canonical_url || unique.has(post.canonical_url)) continue;\n  const text = post.text || '';\n  const signals = ['looking for','alternative','recommend','anyone tried','suggest','need help'].filter(term=>text.toLowerCase().includes(term));\n  unique.set(post.canonical_url, {signals:signals.join(', '), signal_count:signals.length,\n    excerpt:text.slice(0,350), comments:post.metrics.comments, published:post.published_at, url:post.canonical_url});\n}\nconst rows = [...unique.values()].sort((a,b)=>b.signal_count-a.signal_count || (b.comments??0)-(a.comments??0));\nif (!rows.length) throw new Error('No matching public items were returned.');\nconst safeCell = value => typeof value === 'string' && /^[\\s\\u0000-\\u001f]*[=+@-]/.test(value) ? \"'\" + value : value ?? '';\nreturn rows.map(row => ({json: Object.fromEntries(Object.entries(row).map(([name, value]) => [name, safeCell(value)]))}));"
+      },
+      "id": "025314f6-8a11-512f-80b5-cd6b13b88b06",
+      "position": [
+        1160,
+        300
+      ]
+    },
+    {
+      "name": "Download CSV",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "parameters": {
+        "operation": "csv",
+        "options": {
+          "fileName": "reddit-lead-finder.csv",
+          "headerRow": true
+        }
+      },
+      "id": "a10647cb-c62c-55e1-955c-511ca8576c0c",
+      "position": [
+        1390,
+        300
+      ]
+    },
+    {
+      "name": "Guide 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 1. Choose your inputs\nFind public threads that ask for alternatives or recommendations. Review the context before replying. This workflow sends no messages. Open **Edit inputs** and replace the sample values. Run manually.",
+        "width": 650,
+        "height": 195,
+        "color": 5
+      },
+      "id": "44e3172f-01fe-5bf1-b0a3-2e012f3cfa1d",
+      "position": [
+        -80,
+        0
+      ]
+    },
+    {
+      "name": "Guide 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 2. Connect ReachSocial\nCreate a key at [ReachSocial](https://reachsocial.dev/app). In **Search public discussions**, choose a Header Auth credential with name `Authorization` and value `Bearer YOUR_KEY`. Only free calls are allowed.",
+        "width": 550,
+        "height": 195,
+        "color": 4
+      },
+      "id": "09736dab-f99f-5549-bdba-68cf7078e7b1",
+      "position": [
+        600,
+        0
+      ]
+    },
+    {
+      "name": "Guide 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 3. Review the output\nDownload the file from the final node. If interrupted, save the UUID from **Generate request keys** and use account recovery. Restarting generates new keys and can consume additional free calls.",
+        "width": 530,
+        "height": 195,
+        "color": 6
+      },
+      "id": "424d0c2b-aab4-537f-9129-fdb1bca44fd4",
+      "position": [
+        1170,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Edit inputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit inputs": {
+      "main": [
+        [
+          {
+            "node": "Prepare requests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare requests": {
+      "main": [
+        [
+          {
+            "node": "Generate request keys",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate request keys": {
+      "main": [
+        [
+          {
+            "node": "Search public discussions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search public discussions": {
+      "main": [
+        [
+          {
+            "node": "Prioritize discussions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prioritize discussions": {
+      "main": [
+        [
+          {
+            "node": "Download CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

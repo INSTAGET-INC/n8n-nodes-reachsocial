@@ -1,0 +1,54 @@
+{
+  "name": "n8n-nodes-reachsocial",
+  "version": "0.1.0",
+  "description": "Use the ReachSocial API for public social profiles, posts, feeds, comments, searches and transcripts in n8n",
+  "license": "MIT",
+  "homepage": "https://github.com/INSTAGET-INC/n8n-nodes-reachsocial#readme",
+  "keywords": [
+    "n8n-community-node-package"
+  ],
+  "author": {
+    "name": "INSTAGET Inc.",
+    "url": "https://instaget.online/",
+    "email": "artemhinz2@gmail.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/INSTAGET-INC/n8n-nodes-reachsocial.git"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "test": "node --test tests/*.test.cjs"
+  },
+  "files": [
+    "dist/credentials",
+    "dist/nodes"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/ReachSocialApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/ReachSocial/ReachSocial.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "1.8.0",
+    "eslint": "9.32.0",
+    "n8n-workflow": "3.8.0",
+    "prettier": "3.6.2",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "bugs": {
+    "url": "https://github.com/INSTAGET-INC/n8n-nodes-reachsocial/issues"
+  }
+}

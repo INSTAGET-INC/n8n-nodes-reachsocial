@@ -1,0 +1,257 @@
+{
+  "name": "Compare engagement across Instagram campaign posts with ReachSocial",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "id": "e1e0811e-a68f-5d7d-8f2a-6334a32c6dea",
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "name": "Edit inputs",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"posts\": [\n    \"https://www.instagram.com/p/Cx123Example/\"\n  ]\n}",
+        "options": {}
+      },
+      "id": "01fdc912-414c-5552-9c14-6904bf216c58",
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "name": "Prepare requests",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const config = $input.first().json;\nconst inputs = [...new Set(config.posts.map(p=>p.trim()))].map(url=>{\n if (!/^https:\\/\\/(www\\.)?instagram\\.com\\/(p|reel)\\/[A-Za-z0-9_-]+\\/?$/.test(url)) throw new Error('Enter canonical Instagram post or reel URLs.');\n return {url};\n});\nif (!inputs.length || inputs.length > 10) throw new Error('Provide 1 to 10 distinct inputs per run.');\nreturn inputs.map(input => ({json: {input}, pairedItem: {item: 0}}));"
+      },
+      "id": "8b55c047-c52a-56a0-8d20-ca1d4023cae2",
+      "position": [
+        450,
+        300
+      ]
+    },
+    {
+      "name": "Generate request keys",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "parameters": {
+        "action": "generate",
+        "encodingType": "uuid",
+        "dataPropertyName": "requestKey"
+      },
+      "id": "321e3d53-9ad1-5e46-a252-10a619213d29",
+      "position": [
+        685,
+        300
+      ]
+    },
+    {
+      "name": "Get campaign posts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "POST",
+        "url": "https://reachsocial.dev/v1/account/execute/instagram.post",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Maximum-Credits",
+              "value": "0"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $json.requestKey }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.input }}",
+        "options": {
+          "timeout": 90000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 2000
+            }
+          },
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "2c970c4e-1967-5afc-b951-b4b63a8ed30e",
+      "position": [
+        920,
+        300
+      ],
+      "retryOnFail": false
+    },
+    {
+      "name": "Calculate engagement",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const results = $input.all().map(({json}) => {\n  if (json.status !== 'success' || !json.data) throw new Error('Check the saved request key and recover the original request before trying again.');\n  return json.data;\n});\nconst rows = results.map(({item})=>{\n const {likes,comments,views}=item.metrics;\n const interactions=Number.isFinite(likes)&&Number.isFinite(comments)?likes+comments:null;\n return {creator:item.author?.handle, post:item.canonical_url, published:item.published_at, likes,comments, views, interactions,\n   interactions_per_100_views:views>0&&interactions!==null ? Number((100*interactions/views).toFixed(2)):null,\n   observed_at:new Date().toISOString()};\n}).sort((a,b)=>(b.interactions??-1)-(a.interactions??-1));\nif (!rows.length) throw new Error('No matching public items were returned.');\nconst safeCell = value => typeof value === 'string' && /^[\\s\\u0000-\\u001f]*[=+@-]/.test(value) ? \"'\" + value : value ?? '';\nreturn rows.map(row => ({json: Object.fromEntries(Object.entries(row).map(([name, value]) => [name, safeCell(value)]))}));"
+      },
+      "id": "99b53ac7-d85a-5fd6-b373-36d9866aa164",
+      "position": [
+        1160,
+        300
+      ]
+    },
+    {
+      "name": "Download CSV",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "parameters": {
+        "operation": "csv",
+        "options": {
+          "fileName": "ugc-campaign-performance.csv",
+          "headerRow": true
+        }
+      },
+      "id": "c34cb990-f9c8-5a9e-85fa-9958d103e65c",
+      "position": [
+        1390,
+        300
+      ]
+    },
+    {
+      "name": "Guide 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 1. Choose your inputs\nReplace the example URL with up to ten Instagram post or reel URLs. Missing metrics stay blank. Open **Edit inputs** and replace the sample values. Run manually.",
+        "width": 650,
+        "height": 195,
+        "color": 5
+      },
+      "id": "6d33483b-9b97-5bb4-a248-23aa4212cd86",
+      "position": [
+        -80,
+        0
+      ]
+    },
+    {
+      "name": "Guide 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 2. Connect ReachSocial\nCreate a key at [ReachSocial](https://reachsocial.dev/app). In **Get campaign posts**, choose a Header Auth credential with name `Authorization` and value `Bearer YOUR_KEY`. Only free calls are allowed.",
+        "width": 550,
+        "height": 195,
+        "color": 4
+      },
+      "id": "410f4817-93cd-5ec8-82ca-090092245647",
+      "position": [
+        600,
+        0
+      ]
+    },
+    {
+      "name": "Guide 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 3. Review the output\nDownload the file from the final node. If interrupted, save the UUID from **Generate request keys** and use account recovery. Restarting generates new keys and can consume additional free calls.",
+        "width": 530,
+        "height": 195,
+        "color": 6
+      },
+      "id": "a543bcf6-5e3c-5370-a7aa-8cc856a5e489",
+      "position": [
+        1170,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Edit inputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit inputs": {
+      "main": [
+        [
+          {
+            "node": "Prepare requests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare requests": {
+      "main": [
+        [
+          {
+            "node": "Generate request keys",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate request keys": {
+      "main": [
+        [
+          {
+            "node": "Get campaign posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get campaign posts": {
+      "main": [
+        [
+          {
+            "node": "Calculate engagement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate engagement": {
+      "main": [
+        [
+          {
+            "node": "Download CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
