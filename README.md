@@ -8,6 +8,8 @@
 
 On a self-hosted instance that permits community packages, use **Settings → Community Nodes → Install** and enter `n8n-nodes-reachsocial` once the package is on [npm](https://www.npmjs.com/package/n8n-nodes-reachsocial). See [n8n installation options](https://docs.n8n.io/integrations/community-nodes/installation/). For local development, see [Development](#development). Availability in the n8n Cloud node picker depends on n8n verification.
 
+If npm shows only `0.0.0-stage`, use the [workflow downloads](https://github.com/INSTAGET-INC/n8n-nodes-reachsocial/releases/tag/v0.1.0) while the first package awaits approval. The placeholder contains no installable node.
+
 ## Credentials
 
 1. Verify your email in the [ReachSocial workspace](https://reachsocial.dev/app). New eligible accounts receive 100 free successful calls once, shared across services.
@@ -57,6 +59,14 @@ The workflows do not send messages or publish content. They run on demand and st
 ## Development
 
 Use Node.js 24 and npm. Run `npm ci --ignore-scripts`, `npm run lint`, `npm run build` and `npm test`. Use `npm run dev` with Docker to open a local n8n instance. The node uses the n8n workflow runtime and has no external runtime dependencies. Tests use synthetic responses. Run `npx @n8n/scan-community-package .` before release.
+
+Compare the built picker with the public catalog before releasing. This reads service metadata only.
+
+```sh
+curl -fsS --max-time 30 https://reachsocial.dev/v1/services | node scripts/check-catalog.cjs
+```
+
+Review [the API change checklist](AGENTS.md) when adding or changing an operation. See the [client guide](https://github.com/INSTAGET-INC/ReachSocial.dev/blob/main/docs/usage.md#use-n8n) for setup with the HTTP templates.
 
 ## License
 

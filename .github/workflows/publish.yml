@@ -24,6 +24,9 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npm test
+      - name: Compare picker with public ReachSocial services
+        shell: bash
+        run: curl --fail --silent --show-error --max-time 30 https://reachsocial.dev/v1/services | node scripts/check-catalog.cjs
       - run: npm pack --dry-run
       - run: npm stage publish --access public --provenance --ignore-scripts
         env:

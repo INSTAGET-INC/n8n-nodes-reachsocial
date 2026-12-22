@@ -1,5 +1,14 @@
 # Creator Portal submission draft
 
+## Evidence collected on December 22, 2026
+
+[GitHub release](https://github.com/INSTAGET-INC/n8n-nodes-reachsocial/releases/tag/v0.1.0)
+and [client setup](https://github.com/INSTAGET-INC/ReachSocial.dev/blob/main/docs/usage.md#use-n8n)
+are public. The [staging build](https://github.com/INSTAGET-INC/n8n-nodes-reachsocial/actions/runs/51132459371)
+signed the package from commit `b93df5ee5560855dcba1d6a45802d57854068189`.
+The tarball matches the GitHub build. See [offline checks](../CHANGELOG.md).
+The node and templates have not been submitted for verification.
+
 ## Node listing
 
 - **Package** — n8n-nodes-reachsocial
