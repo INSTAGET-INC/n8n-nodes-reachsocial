@@ -1,23 +1,16 @@
 # ReachSocial for n8n
 
-[ReachSocial](https://reachsocial.dev/) returns public social data through one account API. Use a single n8n credential for 20 operations across Instagram, TikTok, YouTube, Reddit, X and Facebook. The node also checks your balance and retrieves an existing request by its original key.
-
-**Start with a CSV in one run.** Download the [Instagram workflow](https://raw.githubusercontent.com/INSTAGET-INC/n8n-nodes-reachsocial/main/workflows/instagram-competitor-tracker.json), import it from a file, and follow [the setup steps](#workflows). It uses built-in n8n nodes. No community package installation is needed.
+Get public data from Instagram, TikTok, YouTube, Reddit, X and Facebook with one [ReachSocial](https://reachsocial.dev/) key. Paid credits are off by default.
 
 ## Installation
 
-On a self-hosted instance that permits community packages, use **Settings → Community Nodes → Install** and enter `n8n-nodes-reachsocial` once the package is on [npm](https://www.npmjs.com/package/n8n-nodes-reachsocial). See [n8n installation options](https://docs.n8n.io/integrations/community-nodes/installation/). For local development, see [Development](#development). Availability in the n8n Cloud node picker depends on n8n verification.
-
-If npm shows only `0.0.0-stage`, use the [workflow downloads](https://github.com/INSTAGET-INC/n8n-nodes-reachsocial/releases/tag/v0.1.0) while the first package awaits approval. The placeholder contains no installable node.
+In self-hosted n8n, open **Settings → Community Nodes → Install** and enter [`n8n-nodes-reachsocial`](https://www.npmjs.com/package/n8n-nodes-reachsocial). Or [import a workflow](#workflows) using built-in nodes.
 
 ## Credentials
 
-1. Verify your email in the [ReachSocial workspace](https://reachsocial.dev/app). New eligible accounts receive 100 free successful calls once, shared across services.
-2. Open **Keys**, create an API key with only the access you need, and save it securely.
-3. In n8n, add a **ReachSocial API** credential. Paste just the key. Saving tests the connection with a read-only balance request.
-4. Add **ReachSocial**, choose **Account → Get Balance**, and run once. Then try [the native example](examples/native-instagram.json).
-
-Keep API keys in n8n credentials. Never paste real keys into workflow JSON, Code nodes, screenshots or issue reports.
+1. [Create a scoped key](https://reachsocial.dev/app#keys). New verified accounts get 100 free successful calls once.
+2. Paste the key alone into a **ReachSocial API** credential. Keep it out of workflow JSON and code.
+3. Test **Account → Get Balance**, then try the [Instagram CSV example](examples/native-instagram.json).
 
 ## Operations
 
@@ -44,7 +37,7 @@ Feeds accept 1–30 items and saved highlights accept 1–50. The node fetches o
 
 ## Workflows
 
-All five templates use built-in n8n nodes, a manual trigger and free-only requests. Import a JSON file with **Import from File**. Edit the sample data in **Edit inputs**. On the HTTP Request node select **Header Auth** and create a credential with name `Authorization` and value `Bearer YOUR_REACHSOCIAL_API_KEY`, including the space. Click **Execute Workflow** and download the final binary file. The UUIDs for recovery are in **Generate request keys**.
+Import a JSON file with **Import from File** and edit **Edit inputs**. In the HTTP Request node, use **Header Auth** with `Authorization` set to `Bearer YOUR_API_KEY`. Run the workflow and download the file. These templates use free calls only. Find recovery UUIDs in **Generate request keys**.
 
 | Download JSON | What you get |
 | --- | --- |

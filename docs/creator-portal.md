@@ -2,26 +2,25 @@
 
 ## Evidence collected on December 22, 2026
 
-[GitHub release](https://github.com/INSTAGET-INC/n8n-nodes-reachsocial/releases/tag/v0.1.0)
-and [client setup](https://github.com/INSTAGET-INC/ReachSocial.dev/blob/main/docs/usage.md#use-n8n)
-are public. The [staging build](https://github.com/INSTAGET-INC/n8n-nodes-reachsocial/actions/runs/51132459371)
-signed the package from commit `b93df5ee5560855dcba1d6a45802d57854068189`.
-The tarball matches the GitHub build. See [offline checks](../CHANGELOG.md).
-The node and templates have not been submitted for verification.
+[npm 0.1.0](https://www.npmjs.com/package/n8n-nodes-reachsocial/v/0.1.0) matches the
+[GitHub release](https://github.com/INSTAGET-INC/n8n-nodes-reachsocial/releases/tag/v0.1.0) byte for byte.
+The n8n package scanner passed all checks, including [provenance](https://search.sigstore.dev/?logIndex=4549278868)
+for [build b93df5e](https://github.com/INSTAGET-INC/n8n-nodes-reachsocial/actions/runs/51132459371).
+See [offline checks](../CHANGELOG.md). Portal submission is pending.
 
 ## Node listing
 
-- **Package** — n8n-nodes-reachsocial
+- **Package** — [n8n-nodes-reachsocial](https://www.npmjs.com/package/n8n-nodes-reachsocial)
 - **Display name** — ReachSocial
 - **Publisher** — INSTAGET Inc.
 - **Category** — Marketing & Content, Analytics
 - **Repository** — https://github.com/INSTAGET-INC/n8n-nodes-reachsocial
-- **API reference** — https://reachsocial.dev/docs/api
+- **API reference** — https://reachsocial.dev/docs/api#n8n
 - **Setup and examples** — https://github.com/INSTAGET-INC/n8n-nodes-reachsocial#credentials
 
 ### Short description
 
-Retrieve public profiles, posts, feeds, transcripts and comments through your ReachSocial account. Search Reddit and check your usage or recover an earlier request inside n8n.
+Get public profiles, posts, feeds, comments and transcripts across six platforms. Search Reddit, check your balance and recover requests.
 
 ### What the integration does
 
@@ -39,8 +38,7 @@ For example, an agency can pass a list of Instagram profile URLs to Get Profile,
 
 ### Before submitting
 
-- Add the public npm version URL and check its provenance against this repository and the release commit. Run the published-package scanner for that version.
-- Link the listing from ReachSocial documentation. Supply a verified service-domain contact if available.
+- Supply a verified service-domain contact if available.
 - Identify INSTAGET Inc. as the publisher. Only an authorized representative should tick the official representative box in the [Creator Portal](https://creators.n8n.io/nodes).
 - Disclose the six supported social sources and ReachSocial's role in normalizing data. Request n8n's review under its [single-service guidelines](https://docs.n8n.io/connect/create-nodes/build-your-node/reference/verification-guidelines/).
 - Include the actual review evidence. Distinguish offline tests from authorized live calls.

@@ -9,6 +9,6 @@
   workflows in isolated n8n 3.7.4. Ran the Instagram HTTP and native examples
   against synthetic responses and checked distinct keys, zero paid allowance
   and descending CSV order. Live authentication and provider calls remain untested.
-- [Staged the npm package](https://github.com/INSTAGET-INC/n8n-nodes-reachsocial/actions/runs/51132459371)
+- Published [npm 0.1.0](https://www.npmjs.com/package/n8n-nodes-reachsocial/v/0.1.0)
   with [signed provenance](https://search.sigstore.dev/?logIndex=4549278868).
-  See the [submission draft](docs/creator-portal.md) for review steps.
+  The published package passed the n8n scanner. [Review steps](docs/creator-portal.md).
