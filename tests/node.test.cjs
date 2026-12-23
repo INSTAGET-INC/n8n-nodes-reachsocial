@@ -1,4 +1,5 @@
 const { test } = require('node:test');
+const marker = 'n8n/' + require('../package.json').version;
 const assert = require('node:assert/strict');
 const { ReachSocial } = require('../dist/nodes/ReachSocial/ReachSocial.node');
 const { ReachSocialApi } = require('../dist/credentials/ReachSocialApi.credentials');
@@ -32,6 +33,8 @@ function execute(params, { calls = [], retry = false, keep = false, fail = false
 test('credential checks balance and keeps the key in an encrypted credential', () => {
 	const auth = new ReachSocialApi();
 	assert.equal(auth.properties[0].typeOptions.password, true);
+	assert.equal(auth.test.request.headers['X-ReachSocial-Client'], marker);
+	assert.equal(auth.test.request.headers['X-ReachSocial-Event'], 'credential-check');
 	assert.equal(auth.test.request.baseURL + auth.test.request.url, base + '/balance');
 	assert.equal(
 		auth.authenticate.properties.headers.Authorization,
@@ -72,6 +75,7 @@ for (const id of services)
 		assert.equal(request.method, 'POST');
 		assert.equal(request.disableFollowRedirect, true);
 		assert.deepEqual(request.body, body);
+		assert.equal(request.headers['X-ReachSocial-Client'], marker);
 		assert.equal(request.headers['X-Maximum-Credits'], '0');
 		assert.match(out.json.requestKey, /^[0-9a-f]{64}$/);
 		assert.equal(out.json.requestKey, request.headers['Idempotency-Key']);
@@ -86,10 +90,15 @@ test('balance and explicit recovery never execute', async () => {
 		{ calls },
 	);
 	assert.equal(calls[0].method, 'GET');
+	assert.equal(calls[0].headers['X-ReachSocial-Client'], marker);
 	assert.equal(calls[0].url, base + '/balance');
 	assert.equal(calls[1].url, base + '/requests/recover');
 	assert.deepEqual(calls[1].body, {});
-	assert.deepEqual(calls[1].headers, { 'Idempotency-Key': key, 'X-Maximum-Credits': '0' });
+	assert.deepEqual(calls[1].headers, {
+		'X-ReachSocial-Client': marker,
+		'Idempotency-Key': key,
+		'X-Maximum-Credits': '0',
+	});
 	assert.deepEqual(
 		items.map((i) => i.pairedItem.item),
 		[0, 1],
@@ -98,7 +107,11 @@ test('balance and explicit recovery never execute', async () => {
 test('explicit paid opt-in uses a saved key and limits each call to one credit', async () => {
 	const calls = [];
 	await execute([{ ...input, requestKey: key, allowPaidCredits: true }], { calls });
-	assert.deepEqual(calls[0].headers, { 'Idempotency-Key': key, 'X-Maximum-Credits': '1' });
+	assert.deepEqual(calls[0].headers, {
+		'X-ReachSocial-Client': marker,
+		'Idempotency-Key': key,
+		'X-Maximum-Credits': '1',
+	});
 });
 test('invalid inputs, unsafe retries, and unknown services stop before dispatch', async () => {
 	const calls = [];
@@ -123,6 +136,7 @@ test('an uncertain request exposes only its recovery key and status, never auto-
 		fail: true,
 	});
 	assert.match(item.json.error, /503/);
+	assert.match(item.json.error, /temporarily unavailable/);
 	assert.doesNotMatch(item.json.error, /sensitive header/);
 	assert.equal(item.json.requestKey, key);
 	assert.equal(calls.length, 1);
@@ -140,4 +154,26 @@ test('pairing survives failed items and duplicate keys are rejected', async () =
 	assert.equal(calls.length, 2);
 	assert.match(out[1].json.error, /different request key/);
 	assert.equal(out[2].pairedItem.item, 2);
+});
+
+test('new native examples are connected, manual and Free-only', () => {
+	for (const id of ['youtube-feed', 'youtube-transcript', 'tiktok-profile', 'reddit-search']) {
+		const example = require('../examples/native-' + id + '.json');
+		assert.equal(example.active, false);
+		const [start, config, crypto, action] = example.nodes;
+		assert.equal(start.type, 'n8n-nodes-base.manualTrigger');
+		assert.equal(crypto.parameters.dataPropertyName, 'requestKey');
+		assert.equal(crypto.parameters.encodingType, 'uuid');
+		const input = JSON.parse(config.parameters.jsonOutput).input;
+		assert(input.url || input.query);
+		assert.equal(action.parameters.allowPaidCredits, false);
+		assert.equal(action.retryOnFail, false);
+		assert(!action.credentials);
+		assert.equal(action.parameters.requestKey, '={{ $json.requestKey }}');
+		for (let i = 0; i < 3; i++)
+			assert.equal(
+				example.connections[example.nodes[i].name].main[0][0].node,
+				example.nodes[i + 1].name,
+			);
+	}
 });

@@ -1,0 +1,119 @@
+{
+  "name": "Check TikTok engagement",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "id": "774a46ba-b7bb-40ad-8a85-6eaf499d8e13",
+      "position": [
+        20,
+        300
+      ]
+    },
+    {
+      "name": "Configure input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"input\": {\n    \"url\": \"https://www.tiktok.com/@nba\"\n  }\n}",
+        "options": {}
+      },
+      "id": "fa175913-4277-4966-9b6d-d41d20a467fd",
+      "position": [
+        280,
+        300
+      ]
+    },
+    {
+      "name": "Generate request keys",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "parameters": {
+        "action": "generate",
+        "encodingType": "uuid",
+        "dataPropertyName": "requestKey"
+      },
+      "id": "ab8a68dd-0828-42d8-bd8b-221442b81de4",
+      "position": [
+        540,
+        300
+      ]
+    },
+    {
+      "name": "Check TikTok engagement",
+      "type": "n8n-nodes-reachsocial.reachSocial",
+      "typeVersion": 1,
+      "parameters": {
+        "resource": "tiktok",
+        "operation": "profile",
+        "url": "={{ $json.input.url }}",
+        "requestKey": "={{ $json.requestKey }}",
+        "allowPaidCredits": false
+      },
+      "id": "333ec58d-255f-438e-a4e7-c856d27c75e9",
+      "position": [
+        800,
+        300
+      ],
+      "retryOnFail": false
+    },
+    {
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Check TikTok engagement\nEdit Configure input and select a ReachSocial credential. Each run uses a new key and can spend one free call. For an uncertain result use Account → Recover Request with the original requestKey before running again. No automatic retries or external destinations.",
+        "width": 780,
+        "height": 190,
+        "color": 5
+      },
+      "id": "4ef84454-83f7-4736-803d-474fcf800345",
+      "position": [
+        20,
+        20
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Configure input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure input": {
+      "main": [
+        [
+          {
+            "node": "Generate request keys",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate request keys": {
+      "main": [
+        [
+          {
+            "node": "Check TikTok engagement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

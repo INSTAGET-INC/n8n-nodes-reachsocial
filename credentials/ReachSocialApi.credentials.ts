@@ -27,6 +27,11 @@ export class ReachSocialApi implements ICredentialType {
 		properties: { headers: { Authorization: '=Bearer {{$credentials.apiKey}}' } },
 	};
 	test: ICredentialTestRequest = {
-		request: { baseURL: 'https://reachsocial.dev', url: '/v1/account/balance', method: 'GET' },
+		request: {
+			headers: { 'X-ReachSocial-Client': 'n8n/0.2.0', 'X-ReachSocial-Event': 'credential-check' },
+			baseURL: 'https://reachsocial.dev',
+			url: '/v1/account/balance',
+			method: 'GET',
+		},
 	};
 }

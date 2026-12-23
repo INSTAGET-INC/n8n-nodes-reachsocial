@@ -1,0 +1,120 @@
+{
+  "name": "Monitor a YouTube channel",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "id": "5f19e389-8ddc-4302-af98-278f2aed7ac3",
+      "position": [
+        20,
+        300
+      ]
+    },
+    {
+      "name": "Configure input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"input\": {\n    \"url\": \"https://www.youtube.com/@NASA\"\n  }\n}",
+        "options": {}
+      },
+      "id": "a8a897f8-ec3c-432f-8550-4e315ea29836",
+      "position": [
+        280,
+        300
+      ]
+    },
+    {
+      "name": "Generate request keys",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "parameters": {
+        "action": "generate",
+        "encodingType": "uuid",
+        "dataPropertyName": "requestKey"
+      },
+      "id": "e8d9c549-eee1-47ad-9da1-5f7434a2b538",
+      "position": [
+        540,
+        300
+      ]
+    },
+    {
+      "name": "Monitor a YouTube channel",
+      "type": "n8n-nodes-reachsocial.reachSocial",
+      "typeVersion": 1,
+      "parameters": {
+        "resource": "youtube",
+        "operation": "feed",
+        "url": "={{ $json.input.url }}",
+        "requestKey": "={{ $json.requestKey }}",
+        "allowPaidCredits": false,
+        "maxItems": 10
+      },
+      "id": "97d87771-21f8-46ec-abf4-a2b4577a27b0",
+      "position": [
+        800,
+        300
+      ],
+      "retryOnFail": false
+    },
+    {
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Monitor a YouTube channel\nEdit Configure input and select a ReachSocial credential. Each run uses a new key and can spend one free call. For an uncertain result use Account → Recover Request with the original requestKey before running again. No automatic retries or external destinations.",
+        "width": 780,
+        "height": 190,
+        "color": 5
+      },
+      "id": "2f81470c-938a-4660-a247-4a8546ecea23",
+      "position": [
+        20,
+        20
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Configure input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure input": {
+      "main": [
+        [
+          {
+            "node": "Generate request keys",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate request keys": {
+      "main": [
+        [
+          {
+            "node": "Monitor a YouTube channel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
