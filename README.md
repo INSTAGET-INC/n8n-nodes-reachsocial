@@ -49,6 +49,21 @@ Import a JSON file with **Import from File** and edit **Edit inputs**. In the HT
 
 The workflows do not send messages or publish content. They run on demand and store no history outside n8n. For tracking, retain dated exports. A request can fail if content is unavailable, the key lacks access or the free allowance is exhausted.
 
+## Native examples
+
+Import a JSON file into self-hosted n8n, select your ReachSocial credential,
+review the sample input and run manually. Successful calls use your allowance.
+
+[YouTube feed](examples/native-youtube-feed.json) ·
+[YouTube transcript](examples/native-youtube-transcript.json) ·
+[Reddit search](examples/native-reddit-search.json) ·
+[TikTok profile](examples/native-tiktok-profile.json)
+
+Starting with 0.2.0, requests to ReachSocial include the node version in
+`X-ReachSocial-Client`. The credential test also sends
+`X-ReachSocial-Event: credential-check` to distinguish setup from workflow runs.
+There is no install callback or separate analytics request.
+
 ## Development
 
 Use Node.js 24 and npm. Run `npm ci --ignore-scripts`, `npm run lint`, `npm run build` and `npm test`. Use `npm run dev` with Docker to open a local n8n instance. The node uses the n8n workflow runtime and has no external runtime dependencies. Tests use synthetic responses. Run `npx @n8n/scan-community-package .` before release.

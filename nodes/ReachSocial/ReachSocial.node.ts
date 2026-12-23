@@ -27,6 +27,7 @@ function prepare(ctx: IExecuteFunctions, i: number) {
 		throw invalid('Select a supported ReachSocial operation');
 	const options: IHttpRequestOptions = {
 		method: 'GET',
+		headers: { 'X-ReachSocial-Client': 'n8n/0.2.0' },
 		url: account + '/balance',
 		json: true,
 		timeout: 90000,
@@ -46,7 +47,11 @@ function prepare(ctx: IExecuteFunctions, i: number) {
 		);
 	const key = saved || generateSecureToken();
 	options.method = 'POST';
-	options.headers = { 'Idempotency-Key': key, 'X-Maximum-Credits': paid ? '1' : '0' };
+	options.headers = {
+		...options.headers,
+		'Idempotency-Key': key,
+		'X-Maximum-Credits': paid ? '1' : '0',
+	};
 	if (recover)
 		return { key, options: { ...options, url: account + '/requests/recover', body: {} } };
 	const input: IDataObject = {};
@@ -131,11 +136,20 @@ export class ReachSocial implements INodeType {
 				const code = Number(error?.httpCode ?? error?.statusCode ?? error?.response?.status);
 				const status =
 					Number.isInteger(code) && code >= 400 && code < 600 ? ' (HTTP ' + code + ')' : '';
+				const hint: Record<number, string> = {
+					401: 'Check your ReachSocial API key in Credentials.',
+					402: 'Check Account → Get Balance. Paid credits require explicit consent.',
+					403: 'Check the API key scope and spending limits.',
+					422: 'Check the public URL or search query and operation inputs.',
+					429: 'The request limit was reached.',
+					503: 'The service is temporarily unavailable.',
+				};
 				const message = local
 					? error.message
 					: 'ReachSocial request failed' +
 						status +
 						'. ' +
+						(hint[code] ? hint[code] + ' ' : '') +
 						(key
 							? 'Use Account → Recover Request with the original key ' +
 								key +

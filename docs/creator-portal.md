@@ -52,3 +52,9 @@ For example, an agency can pass a list of Instagram profile URLs to Get Profile,
 - **Description** — Turn a list of public Instagram handles into a dated, sorted CSV. The workflow removes duplicate handles, generates a request key for each profile and uses ReachSocial's free allowance. It exports the handle, name, followers, following, post count, verification status, source URL and observation time. Keep previous snapshots to compare changes. The workflow runs manually and includes no external storage or messaging steps.
 
 - **Setup** — Create a ReachSocial API key, import [the JSON](../workflows/instagram-competitor-tracker.json), edit the handles and select Header Auth in Get public profiles. Use Authorization as the name and Bearer followed by a space and your API key as the value. Run once and download the CSV. Free credits are limited. The template blocks purchased credits.
+
+## Pending 0.2.0 release
+
+Review the [native examples](../README.md#native-examples) and client header
+disclosure before updating the listing. Verify the published tarball and
+provenance first. The public API and agent skill contracts are unchanged.

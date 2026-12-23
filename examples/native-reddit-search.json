@@ -1,0 +1,119 @@
+{
+  "name": "Monitor a Reddit keyword",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "id": "b08e9c0a-f9b3-4ce9-b0e3-9b39681f700b",
+      "position": [
+        20,
+        300
+      ]
+    },
+    {
+      "name": "Configure input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"input\": {\n    \"query\": \"space exploration\"\n  }\n}",
+        "options": {}
+      },
+      "id": "9292dcb5-8d35-4b9c-9331-113d3fce8fcd",
+      "position": [
+        280,
+        300
+      ]
+    },
+    {
+      "name": "Generate request keys",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "parameters": {
+        "action": "generate",
+        "encodingType": "uuid",
+        "dataPropertyName": "requestKey"
+      },
+      "id": "95c76263-d7e1-4983-af4f-4b1ba1ebb0f5",
+      "position": [
+        540,
+        300
+      ]
+    },
+    {
+      "name": "Monitor a Reddit keyword",
+      "type": "n8n-nodes-reachsocial.reachSocial",
+      "typeVersion": 1,
+      "parameters": {
+        "resource": "reddit",
+        "operation": "search",
+        "query": "={{ $json.input.query }}",
+        "requestKey": "={{ $json.requestKey }}",
+        "allowPaidCredits": false
+      },
+      "id": "cfe3707d-e462-44bd-bf2b-be6d41513995",
+      "position": [
+        800,
+        300
+      ],
+      "retryOnFail": false
+    },
+    {
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Monitor a Reddit keyword\nEdit Configure input and select a ReachSocial credential. Each run uses a new key and can spend one free call. For an uncertain result use Account → Recover Request with the original requestKey before running again. No automatic retries or external destinations.",
+        "width": 780,
+        "height": 190,
+        "color": 5
+      },
+      "id": "893d2e0d-a2a0-478c-a758-e73a11f94e61",
+      "position": [
+        20,
+        20
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Configure input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure input": {
+      "main": [
+        [
+          {
+            "node": "Generate request keys",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate request keys": {
+      "main": [
+        [
+          {
+            "node": "Monitor a Reddit keyword",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

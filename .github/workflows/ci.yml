@@ -20,4 +20,11 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npm test
-      - run: npm pack --dry-run
+      - run: npm audit --omit=dev --audit-level=moderate
+      - run: npm audit signatures
+      - name: Review development tooling advisories
+        continue-on-error: true
+        run: npm audit --audit-level=moderate
+      - shell: bash
+        run: npm pack --dry-run --ignore-scripts --json | node scripts/check-package.cjs
+      - run: npx --yes @n8n/scan-community-package@1.8.0 .

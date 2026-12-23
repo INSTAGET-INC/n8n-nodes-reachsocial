@@ -1,0 +1,119 @@
+{
+  "name": "Prepare a video transcript for summarization",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "id": "c1ed67f1-a332-4cd2-bf97-5dbbb99863fe",
+      "position": [
+        20,
+        300
+      ]
+    },
+    {
+      "name": "Configure input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"input\": {\n    \"url\": \"https://www.youtube.com/watch?v=jNQXAC9IVRw\"\n  }\n}",
+        "options": {}
+      },
+      "id": "7352e83d-4d44-47b8-8c7d-6c20e0435c62",
+      "position": [
+        280,
+        300
+      ]
+    },
+    {
+      "name": "Generate request keys",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "parameters": {
+        "action": "generate",
+        "encodingType": "uuid",
+        "dataPropertyName": "requestKey"
+      },
+      "id": "d17774eb-7c9c-45e9-9b2d-f0faf86f513b",
+      "position": [
+        540,
+        300
+      ]
+    },
+    {
+      "name": "Prepare a video transcript for summarization",
+      "type": "n8n-nodes-reachsocial.reachSocial",
+      "typeVersion": 1,
+      "parameters": {
+        "resource": "youtube",
+        "operation": "transcript",
+        "url": "={{ $json.input.url }}",
+        "requestKey": "={{ $json.requestKey }}",
+        "allowPaidCredits": false
+      },
+      "id": "87b48b47-c0f8-406a-af5f-fc7806d346f7",
+      "position": [
+        800,
+        300
+      ],
+      "retryOnFail": false
+    },
+    {
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Prepare a video transcript for summarization\nEdit Configure input and select a ReachSocial credential. Each run uses a new key and can spend one free call. For an uncertain result use Account → Recover Request with the original requestKey before running again. No automatic retries or external destinations.",
+        "width": 780,
+        "height": 190,
+        "color": 5
+      },
+      "id": "5a419aa3-9a57-42f5-9429-befd2edd2f9a",
+      "position": [
+        20,
+        20
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Configure input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure input": {
+      "main": [
+        [
+          {
+            "node": "Generate request keys",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate request keys": {
+      "main": [
+        [
+          {
+            "node": "Prepare a video transcript for summarization",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,5 +1,12 @@
 # Release notes
 
+## 0.2.0 · Unreleased
+
+- Add four manual native examples and clearer guidance when a request fails.
+- Identify the node version and credential checks on existing API calls.
+- Check archive contents, dependency signatures and runtime advisories in CI.
+- Keep all 20 operations, saved parameters, recovery and Free-only defaults.
+
 ## 0.1.0 · 2026-12-22
 
 - Added 20 data operations across six platforms, API key authentication,
