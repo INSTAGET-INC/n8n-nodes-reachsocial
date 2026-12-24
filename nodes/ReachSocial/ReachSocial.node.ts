@@ -12,6 +12,7 @@ import {
 	NodeConnectionTypes,
 	NodeOperationError,
 } from 'n8n-workflow';
+import { firstPages } from './firstPages';
 import { platforms, properties } from './operations';
 
 const account = 'https://reachsocial.dev/v1/account';
@@ -27,7 +28,7 @@ function prepare(ctx: IExecuteFunctions, i: number) {
 		throw invalid('Select a supported ReachSocial operation');
 	const options: IHttpRequestOptions = {
 		method: 'GET',
-		headers: { 'X-ReachSocial-Client': 'n8n/0.2.0' },
+		headers: { 'X-ReachSocial-Client': 'n8n/0.3.0' },
 		url: account + '/balance',
 		json: true,
 		timeout: 90000,
@@ -55,6 +56,26 @@ function prepare(ctx: IExecuteFunctions, i: number) {
 	if (recover)
 		return { key, options: { ...options, url: account + '/requests/recover', body: {} } };
 	const input: IDataObject = {};
+	const page = firstPages.find((p) => p.id === resource + '.' + operation);
+	if (page) {
+		for (const field of page.fields) {
+			const value = param(field.name);
+			// Match the catalog's Unicode word characters in hashtag fields.
+			const pattern = field.pattern.replace('\\w', '\\p{L}\\p{N}_');
+			if (
+				typeof value !== 'string' ||
+				!value.trim() ||
+				Array.from(value).length > 160 ||
+				!new RegExp('^(?:' + pattern + ')$', 'u').test(value)
+			)
+				throw invalid('Check the field ' + field.label);
+			input[field.name] = value;
+		}
+		// n8n drops empty object bodies. The execute endpoint requires a JSON object.
+		if (!page.fields.length) options.headers['Content-Type'] = 'application/json';
+		const body = page.fields.length ? input : '{}';
+		return { key, options: { ...options, url: account + '/execute/' + page.id, body } };
+	}
 	const field = operation === 'search' ? 'query' : 'url';
 	const text = param(field);
 	if (typeof text !== 'string' || !text.trim() || text.length > (field === 'query' ? 300 : 2048))

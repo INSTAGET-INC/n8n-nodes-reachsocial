@@ -49,7 +49,34 @@ test('the picker exposes exactly the public catalog and two account operations',
 	const all = node.description.properties
 		.filter((p) => p.name === 'operation')
 		.flatMap((p) => p.options.map((o) => p.displayOptions.show.resource[0] + '.' + o.value));
-	assert.deepEqual(all.sort(), [...services, 'account.recover', 'account.balance'].sort());
+	assert.deepEqual(
+		all.sort(),
+		[
+			...services,
+			...[
+				'bluesky.feed',
+				'bluesky.profile',
+				'bluesky.user_search',
+				'pinterest.pin',
+				'pinterest.profile',
+				'reddit.comment_search',
+				'reddit.subreddit',
+				'reddit.subreddit_comments',
+				'reddit.subreddit_feed',
+				'reddit.subreddit_rules',
+				'threads.profile',
+				'twitch.team',
+				'twitch.videos',
+				'youtube.channel_search',
+				'youtube.comments',
+				'youtube.hashtag',
+				'youtube.search',
+				'youtube.suggestions',
+			],
+			'account.recover',
+			'account.balance',
+		].sort(),
+	);
 });
 for (const id of services)
 	test(id + ' sends exactly the documented input and cannot spend by default', async () => {

@@ -1,6 +1,8 @@
 import type { INodeProperties } from 'n8n-workflow';
 
-export const platforms = [
+import { firstPages } from './firstPages';
+
+const original = [
 	{
 		name: 'Account',
 		value: 'account',
@@ -65,6 +67,50 @@ export const platforms = [
 	},
 ];
 
+export const platforms = original.map((p) => ({ ...p, actions: [...p.actions] }));
+const extraFields: INodeProperties[] = [];
+for (const service of firstPages) {
+	if (!/^[a-z][a-z0-9]*\.[a-z][a-z0-9_]*$/.test(service.id)) throw new Error('Invalid service ID');
+	const [resource, operation] = service.id.split('.');
+	if (resource === 'account' || ['balance', 'recover'].includes(operation))
+		throw new Error('Reserved account operation');
+	let platform = platforms.find((p) => p.value === resource);
+	if (!platform) {
+		platform = { name: service.platform, value: resource, actions: [] };
+		platforms.push(platform);
+	}
+	if (platform.actions.some(([, id]) => id === operation)) throw new Error('Duplicate service ID');
+	platform.actions.push([service.title, operation, 'Get ' + service.title]);
+	for (const field of service.fields) {
+		extraFields.push({
+			displayName: field.label,
+			name: field.name,
+			type: 'string',
+			default: '',
+			required: true,
+			displayOptions: { show: { resource: [resource], operation: [operation] } },
+		});
+	}
+}
+
+// Scope legacy fields by the original resource and operation together. A new
+// search, feed or comments action need not accept URL, cursor or item count.
+function legacyField(field: INodeProperties): INodeProperties[] {
+	if (!firstPages.length) return [field];
+	const { show, hide } = field.displayOptions ?? {};
+	return original.flatMap(({ value, actions }) => {
+		if (value === 'account' || (show?.resource && !show.resource.includes(value))) return [];
+		const operations = actions
+			.map(([, id]) => id)
+			.filter(
+				(id) => (!show?.operation || show.operation.includes(id)) && !hide?.operation?.includes(id),
+			);
+		return operations.length
+			? [{ ...field, displayOptions: { show: { resource: [value], operation: operations } } }]
+			: [];
+	});
+}
+
 export const properties: INodeProperties[] = [
 	{
 		displayName: 'Resource',
@@ -86,66 +132,71 @@ export const properties: INodeProperties[] = [
 			default: initialOperation,
 		};
 	}),
-	{
-		displayName: 'URL',
-		name: 'url',
-		type: 'string',
-		default: '',
-		required: true,
-		placeholder: 'https://www.instagram.com/instagram/',
-		description: 'Public URL for the selected operation',
-		displayOptions: { hide: { operation: ['search', 'recover', 'balance'] } },
-	},
-	{
-		displayName: 'Search Query',
-		name: 'query',
-		type: 'string',
-		required: true,
-		default: '',
-		placeholder: 'workflow automation',
-		displayOptions: { show: { operation: ['search'] } },
-	},
-	{
-		displayName: 'Max Items',
-		name: 'maxItems',
-		type: 'number',
-		default: 12,
-		typeOptions: { minValue: 1, maxValue: 30 },
-		displayOptions: { show: { operation: ['feed'] } },
-	},
-	{
-		displayName: 'Max Items',
-		name: 'maxItems',
-		type: 'number',
-		default: 20,
-		typeOptions: { minValue: 1, maxValue: 50 },
-		displayOptions: { show: { operation: ['highlight'] } },
-	},
-	{
-		displayName: 'Language',
-		name: 'language',
-		type: 'string',
-		default: '',
-		placeholder: 'en',
-		description: 'Optional transcript language code',
-		displayOptions: { show: { operation: ['transcript'] } },
-	},
-	{
-		displayName: 'Cursor',
-		name: 'cursor',
-		type: 'string',
-		default: '',
-		description: 'Optional cursor returned by a previous page. Each request gets one page.',
-		displayOptions: { show: { operation: ['comments', 'search'] } },
-	},
-	{
-		displayName: 'Cursor',
-		name: 'cursor',
-		type: 'string',
-		default: '',
-		description: 'Optional cursor returned by a previous TikTok feed page',
-		displayOptions: { show: { resource: ['tiktok'], operation: ['feed'] } },
-	},
+	...extraFields,
+	...(
+		[
+			{
+				displayName: 'URL',
+				name: 'url',
+				type: 'string',
+				default: '',
+				required: true,
+				placeholder: 'https://www.instagram.com/instagram/',
+				description: 'Public URL for the selected operation',
+				displayOptions: { hide: { operation: ['search', 'recover', 'balance'] } },
+			},
+			{
+				displayName: 'Search Query',
+				name: 'query',
+				type: 'string',
+				required: true,
+				default: '',
+				placeholder: 'workflow automation',
+				displayOptions: { show: { operation: ['search'] } },
+			},
+			{
+				displayName: 'Max Items',
+				name: 'maxItems',
+				type: 'number',
+				default: 12,
+				typeOptions: { minValue: 1, maxValue: 30 },
+				displayOptions: { show: { operation: ['feed'] } },
+			},
+			{
+				displayName: 'Max Items',
+				name: 'maxItems',
+				type: 'number',
+				default: 20,
+				typeOptions: { minValue: 1, maxValue: 50 },
+				displayOptions: { show: { operation: ['highlight'] } },
+			},
+			{
+				displayName: 'Language',
+				name: 'language',
+				type: 'string',
+				default: '',
+				placeholder: 'en',
+				description: 'Optional transcript language code',
+				displayOptions: { show: { operation: ['transcript'] } },
+			},
+			{
+				displayName: 'Cursor',
+				name: 'cursor',
+				type: 'string',
+				default: '',
+				description: 'Optional cursor returned by a previous page. Each request gets one page.',
+				displayOptions: { show: { operation: ['comments', 'search'] } },
+			},
+			{
+				displayName: 'Cursor',
+				name: 'cursor',
+				type: 'string',
+				default: '',
+				description: 'Optional cursor returned by a previous TikTok feed page',
+				displayOptions: { show: { resource: ['tiktok'], operation: ['feed'] } },
+			},
+		] as INodeProperties[]
+	).flatMap(legacyField),
 	{
 		displayName: 'Allow Paid Credits',
 		name: 'allowPaidCredits',
