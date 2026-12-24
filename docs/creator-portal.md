@@ -20,11 +20,11 @@ See [offline checks](../CHANGELOG.md). Portal submission is pending.
 
 ### Short description
 
-Get public profiles, posts, feeds, comments and transcripts across six platforms. Search Reddit, check your balance and recover requests.
+Get public profiles, posts, feeds, comments and transcripts across ten platforms. Search Reddit, check your balance and recover requests.
 
 ### What the integration does
 
-ReachSocial provides normalized public social data for Instagram, TikTok, YouTube, X, Facebook and Reddit. The node connects exclusively to reachsocial.dev. Users authenticate once with a ReachSocial account API key. ReachSocial handles source access, response normalization, usage limits, credit accounting and request recovery. No separate social network credentials are required.
+ReachSocial provides normalized public social data for Instagram, TikTok, YouTube, X, Facebook, Reddit, Bluesky, Pinterest, Threads and Twitch. The node connects exclusively to reachsocial.dev. Users authenticate once with a ReachSocial account API key. ReachSocial handles source access, response normalization, usage limits, credit accounting and request recovery. No separate social network credentials are required.
 
 For example, an agency can pass a list of Instagram profile URLs to Get Profile, sort the returned follower counts and export a dated competitor snapshot. A content team can compare recent TikTok videos against each creator's median or prepare a timestamped transcript for editorial review.
 
@@ -53,8 +53,8 @@ For example, an agency can pass a list of Instagram profile URLs to Get Profile,
 
 - **Setup** — Create a ReachSocial API key, import [the JSON](../workflows/instagram-competitor-tracker.json), edit the handles and select Header Auth in Get public profiles. Use Authorization as the name and Bearer followed by a space and your API key as the value. Run once and download the CSV. Free credits are limited. The template blocks purchased credits.
 
-## Pending 0.2.0 release
+## Pending 0.3.0 release
 
 Review the [native examples](../README.md#native-examples) and client header
 disclosure before updating the listing. Verify the published tarball and
-provenance first. The public API and agent skill contracts are unchanged.
+provenance first. Check all 38 operations against live discovery.

@@ -20,7 +20,7 @@ for (const { path } of pack.files) {
 	if (!path.endsWith('.js')) continue;
 	const js = readFileSync(path, 'utf8');
 	for (const [, name] of js.matchAll(/require\(["']([^"']+)["']\)/g))
-		assert(['n8n-workflow', './operations'].includes(name));
+		assert(['n8n-workflow', './operations', './firstPages'].includes(name));
 	assert.doesNotMatch(js, /child_process|\beval\s*\(|new Function\s*\(|process\.env|\bfetch\s*\(/);
 }
 for (const file of [...pkg.n8n.credentials, ...pkg.n8n.nodes])

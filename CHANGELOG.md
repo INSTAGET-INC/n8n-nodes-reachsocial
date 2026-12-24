@@ -1,5 +1,9 @@
 # Release notes
 
+## 0.3.0
+
+- Add 18 first-page operations across Bluesky, Pinterest, Reddit, Threads, Twitch and YouTube. Preserve saved workflow inputs and Free-only defaults.
+
 ## 0.2.0 · Unreleased
 
 - Add four manual native examples and clearer guidance when a request fails.
