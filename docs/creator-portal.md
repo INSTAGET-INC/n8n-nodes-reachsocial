@@ -1,5 +1,9 @@
 # Creator Portal submission draft
 
+## Review status
+
+n8n approved the 0.3.0 submission. Confirm editor availability separately. The proposed 0.4.0 adds four read actions and requires a fresh catalog comparison and package review before release.
+
 ## Evidence collected on December 22, 2026
 
 [npm 0.1.0](https://www.npmjs.com/package/n8n-nodes-reachsocial/v/0.1.0) matches the

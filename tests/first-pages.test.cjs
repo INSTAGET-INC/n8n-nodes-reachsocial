@@ -15,6 +15,10 @@ const examples = {
 	'reddit.subreddit_feed': { community: 'Space' },
 	'reddit.subreddit_rules': { community: 'Space' },
 	'threads.profile': { handle: 'example' },
+	'threads.media': { handle: 'example' },
+	'tiktok.collections': { id: '7123456789123456789' },
+	'tiktok.comment_replies': { id: '7123456789123456789', comment: '7234567891234567890' },
+	'tiktok.trending_videos': { country: 'JP' },
 	'twitch.team': { slug: 'sky' },
 	'twitch.videos': { handle: 'example' },
 	'youtube.channel_search': { channel: 'UCAAAAAAAAAAAAAAAAAAAAAA', query: 'space' },
@@ -48,6 +52,19 @@ if (fixture) {
 		}
 	});
 }
+
+test('reject malformed TikTok identifiers and country codes before sending', async () => {
+	const calls = [];
+	for (const params of [
+		{ operation: 'collections', id: '@username' },
+		{ operation: 'comment_replies', id: '123', comment: '4.5' },
+		{ operation: 'trending_videos', country: 'usa' },
+		{ operation: 'trending_videos', country: 'jp' },
+	]) {
+		await assert.rejects(run({ resource: 'tiktok', requestKey: '', ...params }, calls));
+	}
+	assert.equal(calls.length, 0);
+});
 
 const key = '8bc07fd8-bd90-4181-b199-e3d4dcdb5da7';
 

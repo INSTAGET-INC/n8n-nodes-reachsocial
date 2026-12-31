@@ -227,4 +227,37 @@ export const firstPages: FirstPage[] = [
 			},
 		],
 	},
+	{
+		id: 'threads.media',
+		title: 'Threads User Media',
+		platform: 'Threads',
+		fields: [
+			{
+				name: 'handle',
+				label: 'Public account handle without @',
+				pattern: '[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}',
+			},
+		],
+	},
+	{
+		id: 'tiktok.collections',
+		title: 'TikTok User Collections',
+		platform: 'TikTok',
+		fields: [{ name: 'id', label: 'Numeric TikTok user ID', pattern: '[0-9]{1,32}' }],
+	},
+	{
+		id: 'tiktok.comment_replies',
+		title: 'TikTok Comment Replies',
+		platform: 'TikTok',
+		fields: [
+			{ name: 'id', label: 'TikTok video ID', pattern: '[0-9]{1,32}' },
+			{ name: 'comment', label: 'Parent comment ID', pattern: '[0-9]{1,32}' },
+		],
+	},
+	{
+		id: 'tiktok.trending_videos',
+		title: 'TikTok Trending Videos',
+		platform: 'TikTok',
+		fields: [{ name: 'country', label: 'Two-letter uppercase country code', pattern: '[A-Z]{2}' }],
+	},
 ];
