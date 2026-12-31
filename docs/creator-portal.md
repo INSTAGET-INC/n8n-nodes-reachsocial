@@ -44,7 +44,7 @@ For example, an agency can pass a list of Instagram profile URLs to Get Profile,
 
 - Supply a verified service-domain contact if available.
 - Identify INSTAGET Inc. as the publisher. Only an authorized representative should tick the official representative box in the [Creator Portal](https://creators.n8n.io/nodes).
-- Disclose the six supported social sources and ReachSocial's role in normalizing data. Request n8n's review under its [single-service guidelines](https://docs.n8n.io/connect/create-nodes/build-your-node/reference/verification-guidelines/).
+- Disclose the ten supported social platforms and ReachSocial's role in normalizing data. Request n8n's review under its [single-service guidelines](https://docs.n8n.io/connect/create-nodes/build-your-node/reference/verification-guidelines/).
 - Include the actual review evidence. Distinguish offline tests from authorized live calls.
 
 ## First template listing
@@ -57,8 +57,8 @@ For example, an agency can pass a list of Instagram profile URLs to Get Profile,
 
 - **Setup** — Create a ReachSocial API key, import [the JSON](../workflows/instagram-competitor-tracker.json), edit the handles and select Header Auth in Get public profiles. Use Authorization as the name and Bearer followed by a space and your API key as the value. Run once and download the CSV. Free credits are limited. The template blocks purchased credits.
 
-## Pending 0.3.0 release
+## Release checklist for 0.4.0
 
 Review the [native examples](../README.md#native-examples) and client header
 disclosure before updating the listing. Verify the published tarball and
-provenance first. Check all 38 operations against live discovery.
+provenance first. Check all 42 operations against live discovery.

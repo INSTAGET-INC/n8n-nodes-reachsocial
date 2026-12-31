@@ -1,6 +1,6 @@
 # Release notes
 
-## 0.4.0 · Unreleased
+## 0.4.0
 
 - Add Threads user media, TikTok user collections, comment replies and trending videos. Keep existing workflow inputs and Free-only defaults.
 
