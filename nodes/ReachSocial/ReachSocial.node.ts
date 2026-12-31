@@ -28,7 +28,7 @@ function prepare(ctx: IExecuteFunctions, i: number) {
 		throw invalid('Select a supported ReachSocial operation');
 	const options: IHttpRequestOptions = {
 		method: 'GET',
-		headers: { 'X-ReachSocial-Client': 'n8n/0.3.0' },
+		headers: { 'X-ReachSocial-Client': 'n8n/0.4.0' },
 		url: account + '/balance',
 		json: true,
 		timeout: 90000,

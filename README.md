@@ -41,6 +41,10 @@ Feeds accept 1–30 items and saved highlights accept 1–50. The node fetches o
 - For timeouts, connection errors or pending statuses, select **Account → Recover Request** and enter the original key. This checks the original request without a new execution. Retain the exact input and key until resolved. If the status requires reconciliation, contact [support](https://reachsocial.dev/contact).
 - Restarting a workflow from the trigger generates new UUIDs. Recover uncertain requests before restarting. Keep execution data private and configure retention in n8n.
 
+## Threads and TikTok first-page actions
+
+Use **Threads User Media** with a handle without @. For **TikTok User Collections**, supply a numeric user ID. **TikTok Comment Replies** takes the video ID and parent comment ID. Store both as strings to preserve every digit. **TikTok Trending Videos** takes a two-letter uppercase country code such as JP.
+
 ## Workflows
 
 Import a JSON file with **Import from File** and edit **Edit inputs**. In the HTTP Request node, use **Header Auth** with `Authorization` set to `Bearer YOUR_API_KEY`. Run the workflow and download the file. These templates use free calls only. Find recovery UUIDs in **Generate request keys**.
@@ -80,7 +84,7 @@ Compare the built picker with the public catalog before releasing. This reads se
 curl -fsS --max-time 30 https://reachsocial.dev/v1/services | node scripts/check-catalog.cjs
 ```
 
-The 18 additional operations return one page in `data.items`. Use a key scoped to the operation. Existing scopes stay unchanged. Keep IDs as strings.
+The 22 additional operations return one page in `data.items`. Use a key scoped to the operation. Existing scopes stay unchanged. Keep IDs as strings.
 
 Review [the API change checklist](AGENTS.md) when adding or changing an operation. See the [client guide](https://github.com/INSTAGET-INC/ReachSocial.dev/blob/main/docs/usage.md#use-n8n) for setup with the HTTP templates.
 

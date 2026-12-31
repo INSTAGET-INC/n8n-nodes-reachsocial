@@ -1,5 +1,9 @@
 # Release notes
 
+## 0.4.0
+
+- Add Threads user media, TikTok user collections, comment replies and trending videos. Keep existing workflow inputs and Free-only defaults.
+
 ## 0.3.0
 
 - Add 18 first-page operations across Bluesky, Pinterest, Reddit, Threads, Twitch and YouTube. Preserve saved workflow inputs and Free-only defaults.

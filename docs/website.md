@@ -4,8 +4,8 @@ Install [n8n-nodes-reachsocial](https://www.npmjs.com/package/n8n-nodes-reachsoc
 
 [Import a workflow](https://github.com/INSTAGET-INC/n8n-nodes-reachsocial#workflows) to get started with built-in nodes.
 
-## Pending 0.3.0 release
+## Proposed 0.4.0 release
 
 Review the [native examples](../README.md#native-examples) and client header
 disclosure before updating the listing. Verify the published tarball and
-provenance first. Check all 38 operations against live discovery.
+provenance first. Check all 42 operations against live discovery.
