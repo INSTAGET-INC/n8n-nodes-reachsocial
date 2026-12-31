@@ -2,7 +2,7 @@
 
 ## Review status
 
-n8n approved the 0.3.0 submission. Confirm editor availability separately. The proposed 0.4.0 adds four read actions and requires a fresh catalog comparison and package review before release.
+n8n approved the 0.3.0 submission. Confirm editor availability separately. Version 0.4.0 is published on npm with four additional read actions. The node review and the workflow template review are separate.
 
 ## Evidence collected on December 22, 2026
 
@@ -10,7 +10,7 @@ n8n approved the 0.3.0 submission. Confirm editor availability separately. The p
 [GitHub release](https://github.com/INSTAGET-INC/n8n-nodes-reachsocial/releases/tag/v0.1.0) byte for byte.
 The n8n package scanner passed all checks, including [provenance](https://search.sigstore.dev/?logIndex=4549278868)
 for [build b93df5e](https://github.com/INSTAGET-INC/n8n-nodes-reachsocial/actions/runs/51132459371).
-See [offline checks](../CHANGELOG.md). Portal submission is pending.
+See [offline checks](../CHANGELOG.md). At the time of this check the initial submission was pending.
 
 ## Node listing
 
@@ -57,8 +57,13 @@ For example, an agency can pass a list of Instagram profile URLs to Get Profile,
 
 - **Setup** — Create a ReachSocial API key, import [the JSON](../workflows/instagram-competitor-tracker.json), edit the handles and select Header Auth in Get public profiles. Use Authorization as the name and Bearer followed by a space and your API key as the value. Run once and download the CSV. Free credits are limited. The template blocks purchased credits.
 
-## Release checklist for 0.4.0
+### Sample result for the listing
 
-Review the [native examples](../README.md#native-examples) and client header
-disclosure before updating the listing. Verify the published tarball and
-provenance first. Check all 42 operations against live discovery.
+A weekly export shows Studio A going from 5,000 to 5,200 followers and Studio B going from 2,000 to 2,180. Studio A gained more followers, while Studio B grew faster at 9% versus 4%. These names and numbers are fictional. The template ranks one snapshot per run. Compare two exports using the [weekly guide](https://reachsocial.dev/publications/n8n-instagram-weekly-growth?utm_source=n8n&utm_campaign=template).
+
+[Import the published workflow](https://github.com/INSTAGET-INC/n8n-nodes-reachsocial/releases/download/v0.4.0/instagram-competitor-tracker.json). For a first test, set one handle in Edit inputs. One successful lookup uses one free call. If the lookup times out, recover the saved key before running again.
+
+## Release evidence for 0.4.0
+
+The published [npm package](https://www.npmjs.com/package/n8n-nodes-reachsocial/v/0.4.0) matched the staged archive and passed the n8n community scanner.
+[Release downloads](https://github.com/INSTAGET-INC/n8n-nodes-reachsocial/releases/tag/v0.4.0) and [provenance](https://search.sigstore.dev/?logIndex=4659261401) are public.
