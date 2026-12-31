@@ -4,8 +4,6 @@ Install [n8n-nodes-reachsocial](https://www.npmjs.com/package/n8n-nodes-reachsoc
 
 [Import a workflow](https://github.com/INSTAGET-INC/n8n-nodes-reachsocial#workflows) to get started with built-in nodes.
 
-## Proposed 0.4.0 release
+## Try a weekly report
 
-Review the [native examples](../README.md#native-examples) and client header
-disclosure before updating the listing. Verify the published tarball and
-provenance first. Check all 42 operations against live discovery.
+[Download Instagram Competitor Tracker](https://github.com/INSTAGET-INC/n8n-nodes-reachsocial/releases/download/v0.4.0/instagram-competitor-tracker.json). Choose up to ten accounts, run the template and save the CSV. Repeat a week later to compare growth. The [walkthrough](https://reachsocial.dev/publications/n8n-instagram-weekly-growth?utm_source=n8n&utm_campaign=template) explains which fields to compare.

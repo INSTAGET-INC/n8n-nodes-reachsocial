@@ -8,7 +8,7 @@ In self-hosted n8n, open **Settings → Community Nodes → Install** and enter 
 
 ## Credentials
 
-1. [Create a scoped key](https://reachsocial.dev/app#keys). New verified accounts get 100 free successful calls once.
+1. [Create a scoped key](https://reachsocial.dev/app?utm_source=github&utm_campaign=template#keys). New verified accounts get 100 free successful calls once.
 2. Paste the key alone into a **ReachSocial API** credential. Keep it out of workflow JSON and code.
 3. Test **Account → Get Balance**, then try the [Instagram CSV example](examples/native-instagram.json).
 
