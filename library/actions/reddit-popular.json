@@ -1,0 +1,140 @@
+{
+  "name": "Reddit Popular Posts",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "id": "0f212f528ccf4da1",
+      "name": "reachsocial"
+    },
+    {
+      "id": "7084f08b53e3cfb8",
+      "name": "free-only"
+    },
+    {
+      "id": "80297f0f1bd2b894",
+      "name": "reddit"
+    },
+    {
+      "id": "56397d2544c0c6ab",
+      "name": "popular"
+    },
+    {
+      "id": "0721e4c6ad2fde99",
+      "name": "starter"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "6fb63415a3a9b7ab",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        340
+      ]
+    },
+    {
+      "id": "a7f7e470499930ab",
+      "name": "Edit inputs",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{}",
+        "options": {}
+      },
+      "position": [
+        240,
+        340
+      ]
+    },
+    {
+      "id": "f567d2f2437db9ec",
+      "name": "Save key 1",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "parameters": {
+        "action": "generate",
+        "encodingType": "uuid",
+        "dataPropertyName": "requestKey"
+      },
+      "position": [
+        480,
+        340
+      ]
+    },
+    {
+      "id": "18a355600c3f57f3",
+      "name": "1 · Reddit Popular Posts",
+      "type": "n8n-nodes-reachsocial.reachSocial",
+      "typeVersion": 1,
+      "parameters": {
+        "resource": "reddit",
+        "operation": "popular",
+        "requestKey": "={{ $json.requestKey }}",
+        "allowPaidCredits": false
+      },
+      "position": [
+        720,
+        340
+      ],
+      "retryOnFail": false
+    },
+    {
+      "id": "1532ecaa22fb1c76",
+      "name": "Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "content": "## Reddit Popular Posts\n[See inputs and result fields](https://reachsocial.dev/services/reddit.popular?utm_source=n8n&utm_campaign=template). Review data in the last node.\n\nNo inputs needed. Select a ReachSocial API credential on each ReachSocial node. Up to 1 free call. For a timeout or pending result use Account → Recover Request with the matching UUID from **Save key** before restarting.\n\n[Create a scoped key](https://reachsocial.dev/app?utm_source=n8n&utm_campaign=template#keys) · #reachsocial #free-only #reddit #popular #starter",
+        "width": 930,
+        "height": 280,
+        "color": 5
+      }
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Edit inputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit inputs": {
+      "main": [
+        [
+          {
+            "node": "Save key 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save key 1": {
+      "main": [
+        [
+          {
+            "node": "1 · Reddit Popular Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

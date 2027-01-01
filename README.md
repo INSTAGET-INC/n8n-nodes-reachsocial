@@ -49,6 +49,18 @@ Use **Threads User Media** with a handle without @. For **TikTok User Collection
 
 ## Workflows
 
+[Browse 54 single-action workflows and 13 multi-step recipes](library/README.md). Install the native ReachSocial node first. Choose a JSON file and use **Download raw file** on GitHub. Browse by platform and tags. Each recipe lists its maximum Free calls.
+
+| Start here | What the workflow does |
+| --- | --- |
+| [Brand monitor](library/recipes/brand-monitor.json) | Review mentions from Reddit and Threads and compare with a previous snapshot. |
+| [Market mood](library/recipes/market-mood.json) | Compare market language across three platforms. Inspect disagreements and thin samples. |
+| [YouTube research](library/recipes/youtube-research.json) | Search videos, collect questions and find related moments in the transcript. |
+| [Compare products](library/recipes/competitor-pulse.json) | Review comparable samples of feedback on two products. |
+| [Annotation queue](library/recipes/label-queue.json) | Prepare deduplicated excerpts for independent human labeling. |
+
+### HTTP workflows
+
 Import a JSON file with **Import from File** and edit **Edit inputs**. In the HTTP Request node, use **Header Auth** with `Authorization` set to `Bearer YOUR_API_KEY`. Run the workflow and download the file. These templates use free calls only. Find recovery UUIDs in **Generate request keys**.
 
 | Download JSON | What you get |
@@ -77,6 +89,8 @@ Starting with 0.2.0, requests to ReachSocial include the node version in
 There is no install callback or separate analytics request.
 
 ## Development
+
+After building the node, run `npm run workflows` to regenerate the library and refresh tags. Edit the sources under `scripts/library/`. Run `npm test` to check operation coverage, tag consistency, safety and example execution against synthetic responses.
 
 Use Node.js 24 and npm. Run `npm ci --ignore-scripts`, `npm run lint`, `npm run build` and `npm test`. Use `npm run dev` with Docker to open a local n8n instance. The node uses the n8n workflow runtime and has no external runtime dependencies. Tests use synthetic responses. Run `npx @n8n/scan-community-package .` before release.
 

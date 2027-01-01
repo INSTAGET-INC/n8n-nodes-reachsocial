@@ -155,7 +155,7 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "parameters": {
-        "content": "## 2. Connect ReachSocial\nCreate a key at [ReachSocial](https://reachsocial.dev/app). In **Search public discussions**, choose a Header Auth credential with name `Authorization` and value `Bearer YOUR_KEY`. Only free calls are allowed.",
+        "content": "## 2. Connect ReachSocial\nCreate a key at [ReachSocial](https://reachsocial.dev/app?utm_source=n8n&utm_campaign=template#keys). In **Search public discussions**, choose a Header Auth credential with name `Authorization` and value `Bearer YOUR_KEY`. Only free calls are allowed.",
         "width": 550,
         "height": 195,
         "color": 4
@@ -171,9 +171,9 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "parameters": {
-        "content": "## 3. Review the output\nDownload the file from the final node. If interrupted, save the UUID from **Generate request keys** and use account recovery. Restarting generates new keys and can consume additional free calls.",
+        "content": "## 3. Review the output\nDownload the file from the final node. If interrupted, save the UUID from **Generate request keys** and use account recovery. Restarting generates new keys and can consume additional free calls.\n\n#reachsocial #free-only #reddit #search #http #reddit-lead-finder",
         "width": 530,
-        "height": 195,
+        "height": 255,
         "color": 6
       },
       "id": "424d0c2b-aab4-537f-9129-fdb1bca44fd4",
@@ -253,5 +253,31 @@
   },
   "settings": {
     "executionOrder": "v1"
-  }
+  },
+  "tags": [
+    {
+      "id": "0f212f528ccf4da1",
+      "name": "reachsocial"
+    },
+    {
+      "id": "7084f08b53e3cfb8",
+      "name": "free-only"
+    },
+    {
+      "id": "80297f0f1bd2b894",
+      "name": "reddit"
+    },
+    {
+      "id": "ea19ad1fa3ac6213",
+      "name": "search"
+    },
+    {
+      "id": "5de047aef99a7de3",
+      "name": "http"
+    },
+    {
+      "id": "d6394924f81255b0",
+      "name": "reddit-lead-finder"
+    }
+  ]
 }

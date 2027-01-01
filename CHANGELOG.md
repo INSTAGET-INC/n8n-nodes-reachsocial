@@ -1,5 +1,9 @@
 # Release notes
 
+## Unreleased
+
+Add 54 single-action workflows and 13 research recipes for the published 0.5.0 node. Tag the five HTTP templates and five native examples. No node input or runtime changes.
+
 ## 0.5.0
 
 Add 12 first-page operations across seven platforms. Trending topics, popular Reddit posts and Twitch games require no input. Keep existing workflow fields and Free-only defaults.

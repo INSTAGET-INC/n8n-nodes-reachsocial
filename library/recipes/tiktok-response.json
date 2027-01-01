@@ -1,0 +1,384 @@
+{
+  "name": "Review reactions to a high-view TikTok",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "id": "0f212f528ccf4da1",
+      "name": "reachsocial"
+    },
+    {
+      "id": "7084f08b53e3cfb8",
+      "name": "free-only"
+    },
+    {
+      "id": "dfddb3c1fcfbb4cb",
+      "name": "tiktok"
+    },
+    {
+      "id": "c466d92e3f9118d1",
+      "name": "sentiment"
+    },
+    {
+      "id": "7e8c0945946c5bbb",
+      "name": "video-research"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "7d87c78a8ff11ee6",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        340
+      ]
+    },
+    {
+      "id": "ca54a33955e22d79",
+      "name": "Edit inputs",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"url\": \"https://www.tiktok.com/@tiktok\"\n}",
+        "options": {}
+      },
+      "position": [
+        240,
+        340
+      ]
+    },
+    {
+      "id": "8a91f87cf1f52294",
+      "name": "Prepare 1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return (function prepare(kind, i, c, last) {\n\tif (i && (last?.status !== 'success' || !last.data))\n\t\tthrow new Error('Stop and recover the preceding request using its saved key.');\n\tconst data = last?.data;\n\tconst query = kind === 'compare' ? (i < 2 ? c.first : c.second) : c.query;\n\tif (query !== undefined && !/[\\p{L}\\p{N}]/u.test(query)) throw new Error('Enter a subject.');\n\tif (\n\t\tkind === 'compare' &&\n\t\t(!c.first.trim() ||\n\t\t\t!c.second.trim() ||\n\t\t\tc.first.trim().toLowerCase() === c.second.trim().toLowerCase())\n\t)\n\t\tthrow new Error('Enter two different products.');\n\tlet input;\n\tif (kind === 'video' && i) {\n\t\tif (i === 1) {\n\t\t\tconst video = data.items?.find((x) => /^[\\w-]{11}$/.test(x.platform_id))?.platform_id;\n\t\t\tif (!video) throw new Error('No usable video ID.');\n\t\t\tinput = { video };\n\t\t} else input = { url: 'https://www.youtube.com/watch?v=' + $('Prepare 2').first().json.video };\n\t} else if (['instagram', 'tiktok', 'thread', 'x'].includes(kind)) {\n\t\tconst pick = kind === 'x' ? 2 : 1;\n\t\tif (i === pick) {\n\t\t\tconst metric = { instagram: 'comments', thread: 'comments', tiktok: 'views', x: 'likes' }[\n\t\t\t\tkind\n\t\t\t];\n\t\t\tconst patterns = {\n\t\t\t\tinstagram: /^https:\\/\\/(?:www\\.)?instagram\\.com\\/(?:p|reel)\\/[\\w-]+\\/?$/,\n\t\t\t\ttiktok: /^https:\\/\\/(?:www\\.)?tiktok\\.com\\/@[\\w.]+\\/video\\/\\d+\\/?$/,\n\t\t\t\tthread:\n\t\t\t\t\t/^https:\\/\\/(?:www\\.)?reddit\\.com\\/(?:r\\/\\w+\\/)?comments\\/[a-z0-9]+(?:\\/[\\w-]*)?\\/?$/i,\n\t\t\t\tx: /^https:\\/\\/(?:www\\.)?x\\.com\\/\\w+\\/status\\/\\d+\\/?$/,\n\t\t\t};\n\t\t\tconst candidates = data.items.filter(\n\t\t\t\t(row) => patterns[kind].test(row.canonical_url) && Number.isFinite(row.metrics?.[metric]),\n\t\t\t);\n\t\t\tconst top = candidates.sort((a, b) => b.metrics[metric] - a.metrics[metric])[0];\n\t\t\tif (!top) throw new Error('No matching public item with a measured ' + metric + ' count.');\n\t\t\tinput = { url: top.canonical_url };\n\t\t} else if (i > pick) input = { url: $('Prepare 2').first().json.url };\n\t\telse input = kind === 'thread' ? { query } : { url: c.url };\n\t} else if (kind === 'community') input = { community: c.community };\n\telse if (kind === 'trends') input = i === 1 ? { country: c.country } : {};\n\telse if (kind === 'benchmark')\n\t\tinput = { url: c[['instagram', 'facebook', 'x', 'tiktok', 'youtube'][i]] };\n\telse if (kind === 'intent' && i === 2) input = { query, channel: c.channel };\n\telse input = { query };\n\treturn [{ json: input }];\n})(\"tiktok\",0, $(\"Edit inputs\").first().json, null);"
+      },
+      "position": [
+        480,
+        340
+      ]
+    },
+    {
+      "id": "224ce4542ef83217",
+      "name": "Save key 1",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "parameters": {
+        "action": "generate",
+        "encodingType": "uuid",
+        "dataPropertyName": "requestKey"
+      },
+      "position": [
+        720,
+        340
+      ]
+    },
+    {
+      "id": "061c89519ef9eee4",
+      "name": "1 · TikTok Feed",
+      "type": "n8n-nodes-reachsocial.reachSocial",
+      "typeVersion": 1,
+      "parameters": {
+        "resource": "tiktok",
+        "operation": "feed",
+        "requestKey": "={{ $json.requestKey }}",
+        "allowPaidCredits": false,
+        "url": "={{ $json.url }}",
+        "maxItems": 10,
+        "cursor": ""
+      },
+      "position": [
+        960,
+        340
+      ],
+      "retryOnFail": false
+    },
+    {
+      "id": "a86512befec4720d",
+      "name": "Prepare 2",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return (function prepare(kind, i, c, last) {\n\tif (i && (last?.status !== 'success' || !last.data))\n\t\tthrow new Error('Stop and recover the preceding request using its saved key.');\n\tconst data = last?.data;\n\tconst query = kind === 'compare' ? (i < 2 ? c.first : c.second) : c.query;\n\tif (query !== undefined && !/[\\p{L}\\p{N}]/u.test(query)) throw new Error('Enter a subject.');\n\tif (\n\t\tkind === 'compare' &&\n\t\t(!c.first.trim() ||\n\t\t\t!c.second.trim() ||\n\t\t\tc.first.trim().toLowerCase() === c.second.trim().toLowerCase())\n\t)\n\t\tthrow new Error('Enter two different products.');\n\tlet input;\n\tif (kind === 'video' && i) {\n\t\tif (i === 1) {\n\t\t\tconst video = data.items?.find((x) => /^[\\w-]{11}$/.test(x.platform_id))?.platform_id;\n\t\t\tif (!video) throw new Error('No usable video ID.');\n\t\t\tinput = { video };\n\t\t} else input = { url: 'https://www.youtube.com/watch?v=' + $('Prepare 2').first().json.video };\n\t} else if (['instagram', 'tiktok', 'thread', 'x'].includes(kind)) {\n\t\tconst pick = kind === 'x' ? 2 : 1;\n\t\tif (i === pick) {\n\t\t\tconst metric = { instagram: 'comments', thread: 'comments', tiktok: 'views', x: 'likes' }[\n\t\t\t\tkind\n\t\t\t];\n\t\t\tconst patterns = {\n\t\t\t\tinstagram: /^https:\\/\\/(?:www\\.)?instagram\\.com\\/(?:p|reel)\\/[\\w-]+\\/?$/,\n\t\t\t\ttiktok: /^https:\\/\\/(?:www\\.)?tiktok\\.com\\/@[\\w.]+\\/video\\/\\d+\\/?$/,\n\t\t\t\tthread:\n\t\t\t\t\t/^https:\\/\\/(?:www\\.)?reddit\\.com\\/(?:r\\/\\w+\\/)?comments\\/[a-z0-9]+(?:\\/[\\w-]*)?\\/?$/i,\n\t\t\t\tx: /^https:\\/\\/(?:www\\.)?x\\.com\\/\\w+\\/status\\/\\d+\\/?$/,\n\t\t\t};\n\t\t\tconst candidates = data.items.filter(\n\t\t\t\t(row) => patterns[kind].test(row.canonical_url) && Number.isFinite(row.metrics?.[metric]),\n\t\t\t);\n\t\t\tconst top = candidates.sort((a, b) => b.metrics[metric] - a.metrics[metric])[0];\n\t\t\tif (!top) throw new Error('No matching public item with a measured ' + metric + ' count.');\n\t\t\tinput = { url: top.canonical_url };\n\t\t} else if (i > pick) input = { url: $('Prepare 2').first().json.url };\n\t\telse input = kind === 'thread' ? { query } : { url: c.url };\n\t} else if (kind === 'community') input = { community: c.community };\n\telse if (kind === 'trends') input = i === 1 ? { country: c.country } : {};\n\telse if (kind === 'benchmark')\n\t\tinput = { url: c[['instagram', 'facebook', 'x', 'tiktok', 'youtube'][i]] };\n\telse if (kind === 'intent' && i === 2) input = { query, channel: c.channel };\n\telse input = { query };\n\treturn [{ json: input }];\n})(\"tiktok\",1, $(\"Edit inputs\").first().json, $input.first().json);"
+      },
+      "position": [
+        1200,
+        340
+      ]
+    },
+    {
+      "id": "0a6b2186731cb135",
+      "name": "Save key 2",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "parameters": {
+        "action": "generate",
+        "encodingType": "uuid",
+        "dataPropertyName": "requestKey"
+      },
+      "position": [
+        1440,
+        340
+      ]
+    },
+    {
+      "id": "949c296d3c193447",
+      "name": "2 · TikTok Video",
+      "type": "n8n-nodes-reachsocial.reachSocial",
+      "typeVersion": 1,
+      "parameters": {
+        "resource": "tiktok",
+        "operation": "video",
+        "requestKey": "={{ $json.requestKey }}",
+        "allowPaidCredits": false,
+        "url": "={{ $json.url }}"
+      },
+      "position": [
+        1680,
+        340
+      ],
+      "retryOnFail": false
+    },
+    {
+      "id": "5c383401c6662051",
+      "name": "Prepare 3",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return (function prepare(kind, i, c, last) {\n\tif (i && (last?.status !== 'success' || !last.data))\n\t\tthrow new Error('Stop and recover the preceding request using its saved key.');\n\tconst data = last?.data;\n\tconst query = kind === 'compare' ? (i < 2 ? c.first : c.second) : c.query;\n\tif (query !== undefined && !/[\\p{L}\\p{N}]/u.test(query)) throw new Error('Enter a subject.');\n\tif (\n\t\tkind === 'compare' &&\n\t\t(!c.first.trim() ||\n\t\t\t!c.second.trim() ||\n\t\t\tc.first.trim().toLowerCase() === c.second.trim().toLowerCase())\n\t)\n\t\tthrow new Error('Enter two different products.');\n\tlet input;\n\tif (kind === 'video' && i) {\n\t\tif (i === 1) {\n\t\t\tconst video = data.items?.find((x) => /^[\\w-]{11}$/.test(x.platform_id))?.platform_id;\n\t\t\tif (!video) throw new Error('No usable video ID.');\n\t\t\tinput = { video };\n\t\t} else input = { url: 'https://www.youtube.com/watch?v=' + $('Prepare 2').first().json.video };\n\t} else if (['instagram', 'tiktok', 'thread', 'x'].includes(kind)) {\n\t\tconst pick = kind === 'x' ? 2 : 1;\n\t\tif (i === pick) {\n\t\t\tconst metric = { instagram: 'comments', thread: 'comments', tiktok: 'views', x: 'likes' }[\n\t\t\t\tkind\n\t\t\t];\n\t\t\tconst patterns = {\n\t\t\t\tinstagram: /^https:\\/\\/(?:www\\.)?instagram\\.com\\/(?:p|reel)\\/[\\w-]+\\/?$/,\n\t\t\t\ttiktok: /^https:\\/\\/(?:www\\.)?tiktok\\.com\\/@[\\w.]+\\/video\\/\\d+\\/?$/,\n\t\t\t\tthread:\n\t\t\t\t\t/^https:\\/\\/(?:www\\.)?reddit\\.com\\/(?:r\\/\\w+\\/)?comments\\/[a-z0-9]+(?:\\/[\\w-]*)?\\/?$/i,\n\t\t\t\tx: /^https:\\/\\/(?:www\\.)?x\\.com\\/\\w+\\/status\\/\\d+\\/?$/,\n\t\t\t};\n\t\t\tconst candidates = data.items.filter(\n\t\t\t\t(row) => patterns[kind].test(row.canonical_url) && Number.isFinite(row.metrics?.[metric]),\n\t\t\t);\n\t\t\tconst top = candidates.sort((a, b) => b.metrics[metric] - a.metrics[metric])[0];\n\t\t\tif (!top) throw new Error('No matching public item with a measured ' + metric + ' count.');\n\t\t\tinput = { url: top.canonical_url };\n\t\t} else if (i > pick) input = { url: $('Prepare 2').first().json.url };\n\t\telse input = kind === 'thread' ? { query } : { url: c.url };\n\t} else if (kind === 'community') input = { community: c.community };\n\telse if (kind === 'trends') input = i === 1 ? { country: c.country } : {};\n\telse if (kind === 'benchmark')\n\t\tinput = { url: c[['instagram', 'facebook', 'x', 'tiktok', 'youtube'][i]] };\n\telse if (kind === 'intent' && i === 2) input = { query, channel: c.channel };\n\telse input = { query };\n\treturn [{ json: input }];\n})(\"tiktok\",2, $(\"Edit inputs\").first().json, $input.first().json);"
+      },
+      "position": [
+        1920,
+        340
+      ]
+    },
+    {
+      "id": "a7c61df452b9b620",
+      "name": "Save key 3",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "parameters": {
+        "action": "generate",
+        "encodingType": "uuid",
+        "dataPropertyName": "requestKey"
+      },
+      "position": [
+        2160,
+        340
+      ]
+    },
+    {
+      "id": "6611630997586eea",
+      "name": "3 · TikTok Comments",
+      "type": "n8n-nodes-reachsocial.reachSocial",
+      "typeVersion": 1,
+      "parameters": {
+        "resource": "tiktok",
+        "operation": "comments",
+        "requestKey": "={{ $json.requestKey }}",
+        "allowPaidCredits": false,
+        "url": "={{ $json.url }}",
+        "cursor": ""
+      },
+      "position": [
+        2400,
+        340
+      ],
+      "retryOnFail": false
+    },
+    {
+      "id": "6988da1f23c923d5",
+      "name": "Build report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return (function analyse(kind, c, responses, ops, tags) {\n\tif (responses.some((r) => r?.status !== 'success' || !r.data))\n\t\tthrow new Error('Stop and recover the original request using the saved key.');\n\tconst data = responses.map((r) => r.data);\n\tconst at = new Date().toISOString();\n\tconst result = { at, tags, sources: ops };\n\tconst questions = (rows) =>\n\t\t[...new Set(rows.map((x) => x.text?.trim()).filter((x) => x?.includes('?')))].slice(0, 20);\n\tif (kind === 'video') {\n\t\tconst segments = data[2].transcript.segments;\n\t\tconst words = (s) => new Set(s.toLowerCase().match(/[\\p{L}\\p{N}]{4,}/gu) || []);\n\t\tresult.video = data[2].transcript.canonical_url;\n\t\tresult.questions = questions(data[1].items).map((question) => {\n\t\t\tconst q = words(question);\n\t\t\tlet best = 0,\n\t\t\t\tseconds = null;\n\t\t\tfor (const seg of segments) {\n\t\t\t\tconst score = [...words(seg.text)].filter((w) => q.has(w)).length;\n\t\t\t\tif (score > best) {\n\t\t\t\t\tbest = score;\n\t\t\t\t\tseconds = Math.floor(seg.start_ms / 1000);\n\t\t\t\t}\n\t\t\t}\n\t\t\treturn {\n\t\t\t\tquestion,\n\t\t\t\tshared_terms: best,\n\t\t\t\treview_at: seconds === null ? null : result.video + '&t=' + seconds + 's',\n\t\t\t};\n\t\t});\n\t} else if (kind === 'thread' || kind === 'x') {\n\t\tresult.post = data[kind === 'x' ? 2 : 1].item;\n\t\tif (kind === 'thread') result.questions = questions(data[2].comments);\n\t\telse result.author = data[0].profile.handle;\n\t} else if (kind === 'community') {\n\t\tresult.community = c.community;\n\t\tresult.rules = data[1].items.map((x) => x.text);\n\t\tresult.posts = data[2].items;\n\t\tresult.questions = questions(data[3].items);\n\t} else if (kind === 'benchmark') {\n\t\tresult.profiles = data.map(({ profile }, i) => ({\n\t\t\tsource: ops[i],\n\t\t\thandle: profile.handle,\n\t\t\turl: profile.canonical_url,\n\t\t\tfollowers: profile.counts?.followers ?? null,\n\t\t}));\n\t} else if (kind === 'intent') {\n\t\tresult.phrases = data[0].items.map(({ text }) => {\n\t\t\tconst count = (page) =>\n\t\t\t\tpage.items.filter((x) => x.title.toLowerCase().includes(text.toLowerCase())).length;\n\t\t\treturn { text, global_sample: count(data[1]), channel_sample: count(data[2]) };\n\t\t});\n\t} else if (kind === 'trends') {\n\t\tconst groups = new Map();\n\t\tdata.forEach((page, i) => {\n\t\t\tfor (const row of page.items) {\n\t\t\t\tconst topic = (row.text || row.title || '')\n\t\t\t\t\t.normalize('NFKC')\n\t\t\t\t\t.toLowerCase()\n\t\t\t\t\t.replace(/[^\\p{L}\\p{N}]/gu, '');\n\t\t\t\tif (!topic) continue;\n\t\t\t\tif (!groups.has(topic)) groups.set(topic, new Set());\n\t\t\t\tgroups.get(topic).add(ops[i]);\n\t\t\t}\n\t\t});\n\t\tresult.country = c.country;\n\t\tresult.topics = Array.from(groups, ([topic, sources]) => ({\n\t\t\ttopic,\n\t\t\tsources: [...sources],\n\t\t})).sort((a, b) => b.sources.length - a.sources.length);\n\t} else {\n\t\tconst market = kind === 'market';\n\t\tconst positive = new Set(\n\t\t\t(market\n\t\t\t\t? 'bullish breakout rally upside outperform accumulation'\n\t\t\t\t: 'great love excellent happy useful reliable fast recommend helpful smooth'\n\t\t\t).split(' '),\n\t\t);\n\t\tconst negative = new Set(\n\t\t\t(market\n\t\t\t\t? 'bearish crash selloff downside underperform dump liquidation'\n\t\t\t\t: 'hate broken disappointed terrible slow expensive outage refund unreliable frustrating'\n\t\t\t).split(' '),\n\t\t);\n\t\tconst tokens = (s) =>\n\t\t\ts\n\t\t\t\t.normalize('NFKC')\n\t\t\t\t.toLowerCase()\n\t\t\t\t.match(/[\\p{L}\\p{N}]+/gu) || [];\n\t\tfunction measure(query, pages, sources) {\n\t\t\tconst seen = new Set(),\n\t\t\t\tsamples = [],\n\t\t\t\tplatforms = new Map();\n\t\t\tconst terms = tokens(query);\n\t\t\tlet duplicates = 0,\n\t\t\t\texcluded = 0;\n\t\t\tpages.forEach((rows, i) => {\n\t\t\t\tconst source = sources[i],\n\t\t\t\t\tplatform = source.split('.')[0];\n\t\t\t\tif (!platforms.has(platform))\n\t\t\t\t\tplatforms.set(platform, {\n\t\t\t\t\t\tplatform,\n\t\t\t\t\t\tpositive: 0,\n\t\t\t\t\t\tnegative: 0,\n\t\t\t\t\t\tmixed: 0,\n\t\t\t\t\t\tunclassified: 0,\n\t\t\t\t\t});\n\t\t\t\tfor (const row of rows) {\n\t\t\t\t\tconst text = [row.title, row.text].filter(Boolean).join(' ').replace(/\\s+/g, ' ').trim();\n\t\t\t\t\tconst words = tokens(text);\n\t\t\t\t\tif (!words.length || !terms.every((term) => words.includes(term))) {\n\t\t\t\t\t\texcluded++;\n\t\t\t\t\t\tcontinue;\n\t\t\t\t\t}\n\t\t\t\t\tconst key = words.join(' ');\n\t\t\t\t\tif (seen.has(key)) {\n\t\t\t\t\t\tduplicates++;\n\t\t\t\t\t\tcontinue;\n\t\t\t\t\t}\n\t\t\t\t\tseen.add(key);\n\t\t\t\t\tconst matches = [];\n\t\t\t\t\tlet pos = false,\n\t\t\t\t\t\tneg = false;\n\t\t\t\t\twords.forEach((word, j) => {\n\t\t\t\t\t\tif (!positive.has(word) && !negative.has(word)) return;\n\t\t\t\t\t\tconst flip = words\n\t\t\t\t\t\t\t.slice(Math.max(0, j - 2), j)\n\t\t\t\t\t\t\t.some((x) => ['not', 'never', 'no'].includes(x));\n\t\t\t\t\t\tif (positive.has(word) !== flip) pos = true;\n\t\t\t\t\t\telse neg = true;\n\t\t\t\t\t\tmatches.push((flip ? 'negated ' : '') + word);\n\t\t\t\t\t});\n\t\t\t\t\tconst label = pos && neg ? 'mixed' : pos ? 'positive' : neg ? 'negative' : 'unclassified';\n\t\t\t\t\tplatforms.get(platform)[label]++;\n\t\t\t\t\tsamples.push({\n\t\t\t\t\t\tsource,\n\t\t\t\t\t\treference: row.canonical_url || row.platform_id || null,\n\t\t\t\t\t\texcerpt: text.slice(0, 320),\n\t\t\t\t\t\tmatches,\n\t\t\t\t\t\tlabel,\n\t\t\t\t\t\t...(kind === 'labels' ? { human_label: null, notes: '' } : {}),\n\t\t\t\t\t});\n\t\t\t\t}\n\t\t\t});\n\t\t\tconst breakdown = Array.from(platforms.values(), (r) => {\n\t\t\t\tconst directional = r.positive + r.negative;\n\t\t\t\treturn {\n\t\t\t\t\t...r,\n\t\t\t\t\tdirectional,\n\t\t\t\t\tscore: directional ? (r.positive - r.negative) / directional : null,\n\t\t\t\t};\n\t\t\t});\n\t\t\tconst eligible = breakdown.filter((r) => r.directional >= 3);\n\t\t\tconst score =\n\t\t\t\teligible.length >= 2 ? eligible.reduce((s, r) => s + r.score, 0) / eligible.length : null;\n\t\t\treturn { query, duplicates, excluded, breakdown, score, samples };\n\t\t}\n\t\tif (kind === 'compare') {\n\t\t\tresult.products = [\n\t\t\t\tmeasure(\n\t\t\t\t\tc.first,\n\t\t\t\t\tdata.slice(0, 2).map((x) => x.items),\n\t\t\t\t\tops.slice(0, 2),\n\t\t\t\t),\n\t\t\t\tmeasure(\n\t\t\t\t\tc.second,\n\t\t\t\t\tdata.slice(2).map((x) => x.items),\n\t\t\t\t\tops.slice(2),\n\t\t\t\t),\n\t\t\t];\n\t\t} else if (kind === 'instagram' || kind === 'tiktok') {\n\t\t\tresult.post = data[1].item.canonical_url;\n\t\t\tresult.engagement = data[1].item.metrics;\n\t\t\tresult.reactions = measure('', [data[2].comments], [ops[2]]);\n\t\t\tresult.questions = questions(data[2].comments);\n\t\t} else {\n\t\t\tconst m = measure(\n\t\t\t\tc.query,\n\t\t\t\tdata.map((x) => x.items),\n\t\t\t\tops,\n\t\t\t);\n\t\t\tresult.review = m;\n\t\t\tif (kind !== 'labels') {\n\t\t\t\tconst coverage = m.breakdown\n\t\t\t\t\t.filter((r) => r.directional >= 3)\n\t\t\t\t\t.map((r) => r.platform)\n\t\t\t\t\t.sort()\n\t\t\t\t\t.join(',');\n\t\t\t\tresult.snapshot = { at, kind, query: c.query, coverage, score: m.score };\n\t\t\t\tconst prev = c.previous;\n\t\t\t\tconst comparable =\n\t\t\t\t\tprev &&\n\t\t\t\t\tprev.kind === kind &&\n\t\t\t\t\tprev.query === c.query &&\n\t\t\t\t\tcoverage === prev.coverage &&\n\t\t\t\t\tDate.parse(prev.at) < Date.parse(at) &&\n\t\t\t\t\tNumber.isFinite(prev.score) &&\n\t\t\t\t\tMath.abs(prev.score) <= 1 &&\n\t\t\t\t\tm.score !== null;\n\t\t\t\tresult.change = comparable ? m.score - prev.score : null;\n\t\t\t\tconst disagreement =\n\t\t\t\t\tm.breakdown.some((r) => r.directional >= 3 && r.score > 0) &&\n\t\t\t\t\tm.breakdown.some((r) => r.directional >= 3 && r.score < 0);\n\t\t\t\tresult.review_flag =\n\t\t\t\t\tm.score === null\n\t\t\t\t\t\t? 'insufficient coverage'\n\t\t\t\t\t\t: disagreement\n\t\t\t\t\t\t\t? 'platforms disagree'\n\t\t\t\t\t\t\t: result.change === null\n\t\t\t\t\t\t\t\t? 'baseline needed'\n\t\t\t\t\t\t\t\t: Math.abs(result.change) >= 0.3\n\t\t\t\t\t\t\t\t\t? 'review shift'\n\t\t\t\t\t\t\t\t\t: 'small change';\n\t\t\t}\n\t\t}\n\t}\n\treturn [{ json: result }];\n})(\"tiktok\", $(\"Edit inputs\").first().json, [$(\"1 · TikTok Feed\").first().json, $(\"2 · TikTok Video\").first().json, $(\"3 · TikTok Comments\").first().json], [\"tiktok.feed\",\"tiktok.video\",\"tiktok.comments\"], [\"reachsocial\",\"free-only\",\"tiktok\",\"sentiment\",\"video-research\"]);"
+      },
+      "position": [
+        2640,
+        340
+      ]
+    },
+    {
+      "id": "f6c6097536cdd7b1",
+      "name": "Download JSON",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "parameters": {
+        "operation": "toJson",
+        "mode": "each",
+        "binaryPropertyName": "data",
+        "options": {
+          "fileName": "tiktok-response.json",
+          "format": true
+        }
+      },
+      "position": [
+        2880,
+        340
+      ]
+    },
+    {
+      "id": "e9537b988a3dfbb8",
+      "name": "Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "content": "## Review reactions to a high-view TikTok\nFind the most viewed video in a feed sample and compare reported engagement with the tone of sampled comments.\n\nReplace the samples in **Edit inputs**. Keep IDs as strings. Select a ReachSocial API credential on each ReachSocial node. Up to 3 free calls. For a timeout or pending result use Account → Recover Request with the matching UUID from **Save key** before restarting.\n\n[Create a scoped key](https://reachsocial.dev/app?utm_source=n8n&utm_campaign=template#keys) · #reachsocial #free-only #tiktok #sentiment #video-research",
+        "width": 930,
+        "height": 280,
+        "color": 5
+      }
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Edit inputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit inputs": {
+      "main": [
+        [
+          {
+            "node": "Prepare 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare 1": {
+      "main": [
+        [
+          {
+            "node": "Save key 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save key 1": {
+      "main": [
+        [
+          {
+            "node": "1 · TikTok Feed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1 · TikTok Feed": {
+      "main": [
+        [
+          {
+            "node": "Prepare 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare 2": {
+      "main": [
+        [
+          {
+            "node": "Save key 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save key 2": {
+      "main": [
+        [
+          {
+            "node": "2 · TikTok Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2 · TikTok Video": {
+      "main": [
+        [
+          {
+            "node": "Prepare 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare 3": {
+      "main": [
+        [
+          {
+            "node": "Save key 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save key 3": {
+      "main": [
+        [
+          {
+            "node": "3 · TikTok Comments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3 · TikTok Comments": {
+      "main": [
+        [
+          {
+            "node": "Build report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build report": {
+      "main": [
+        [
+          {
+            "node": "Download JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

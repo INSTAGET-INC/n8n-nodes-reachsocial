@@ -19,6 +19,11 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run lint
       - run: npm run build
+      - name: Verify generated workflows and tags
+        run: |
+          npm run workflows
+          git diff --exit-code -- library examples workflows
+          test -z "$(git ls-files --others --exclude-standard -- library)"
       - run: npm test
       - run: npm audit --omit=dev --audit-level=moderate
       - run: npm audit signatures
