@@ -22,11 +22,13 @@ In self-hosted n8n, open **Settings → Community Nodes → Install** and enter 
 | Reddit | Search, Get Post, Get Comments | Query for search, post URL otherwise |
 | X | Get Profile, Get Feed, Get Post | Profile or status URL |
 | Facebook | Get Profile | Public profile URL |
-| Bluesky | User Posts, Profile, User Search | Handle or query |
-| Pinterest | Pin, Profile | Pin ID or handle |
-| Reddit | Comment Search, Community, Community Comments, Community Posts, Community Rules | Query or community |
-| Threads | Profile | Handle |
-| Twitch | Team, Channel Videos | Team slug or handle |
+| Bluesky | User Posts, Profile, User Search, Trending Topics | Handle, query or no input |
+| Instagram | Location, Reels by Audio | Location ID or audio ID |
+| Pinterest | Pin, Profile, User Boards | Pin ID or handle |
+| Reddit | Comment Search, Community, Community Comments, Community Posts, Community Rules, Community Search, Popular Posts | Query, community or no input |
+| Threads | Profile, User Media, User Posts, Post, Post Search | Handle, handle and post code, or query |
+| TikTok | User Collections, Comment Replies, Trending Videos, Hashtag Search, Trending Hashtags | User ID, video and comment IDs, query or country code |
+| Twitch | Team, Channel Videos, Games | Team slug, handle or no input |
 | YouTube | Channel Video Search, Video Comments, Hashtag Videos, Video Search, Search Suggestions | Channel ID and query, video ID, tag or query |
 | Account | Get Balance, Recover Request | No input for balance, original request key for recovery |
 
@@ -84,7 +86,7 @@ Compare the built picker with the public catalog before releasing. This reads se
 curl -fsS --max-time 30 https://reachsocial.dev/v1/services | node scripts/check-catalog.cjs
 ```
 
-The 22 additional operations return one page in `data.items`. Use a key scoped to the operation. Existing scopes stay unchanged. Keep IDs as strings.
+The 34 additional operations return one page in `data.items`. Use a key scoped to the operation. Existing scopes stay unchanged. Keep IDs as strings.
 
 Review [the API change checklist](AGENTS.md) when adding or changing an operation. See the [client guide](https://github.com/INSTAGET-INC/ReachSocial.dev/blob/main/docs/usage.md#use-n8n) for setup with the HTTP templates.
 
