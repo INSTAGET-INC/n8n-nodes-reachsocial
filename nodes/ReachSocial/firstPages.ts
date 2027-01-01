@@ -127,6 +127,30 @@ export const firstPages: FirstPage[] = [
 		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,160}' }],
 	},
 	{
+		id: 'reddit.user_comments',
+		title: 'Reddit User Comments',
+		platform: 'Reddit',
+		fields: [
+			{
+				name: 'handle',
+				label: 'Public account handle without @',
+				pattern: '[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}',
+			},
+		],
+	},
+	{
+		id: 'reddit.user_posts',
+		title: 'Reddit User Posts',
+		platform: 'Reddit',
+		fields: [
+			{
+				name: 'handle',
+				label: 'Public account handle without @',
+				pattern: '[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}',
+			},
+		],
+	},
+	{
 		id: 'threads.feed',
 		title: 'Threads User Posts',
 		platform: 'Threads',
@@ -203,6 +227,12 @@ export const firstPages: FirstPage[] = [
 		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,160}' }],
 	},
 	{
+		id: 'tiktok.search',
+		title: 'TikTok Video Search',
+		platform: 'TikTok',
+		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,160}' }],
+	},
+	{
 		id: 'tiktok.trending_hashtags',
 		title: 'TikTok Trending Hashtags',
 		platform: 'TikTok',
@@ -214,7 +244,37 @@ export const firstPages: FirstPage[] = [
 		platform: 'TikTok',
 		fields: [{ name: 'country', label: 'Two-letter uppercase country code', pattern: '[A-Z]{2}' }],
 	},
+	{
+		id: 'tiktok.user_search',
+		title: 'TikTok User Search',
+		platform: 'TikTok',
+		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,160}' }],
+	},
+	{
+		id: 'twitch.clips',
+		title: 'Twitch Channel Clips',
+		platform: 'Twitch',
+		fields: [
+			{
+				name: 'handle',
+				label: 'Public account handle without @',
+				pattern: '[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}',
+			},
+		],
+	},
 	{ id: 'twitch.games', title: 'Twitch Games', platform: 'Twitch', fields: [] },
+	{
+		id: 'twitch.profile',
+		title: 'Twitch Profile',
+		platform: 'Twitch',
+		fields: [
+			{
+				name: 'handle',
+				label: 'Public account handle without @',
+				pattern: '[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}',
+			},
+		],
+	},
 	{
 		id: 'twitch.team',
 		title: 'Twitch Team',
@@ -257,6 +317,18 @@ export const firstPages: FirstPage[] = [
 		title: 'YouTube Hashtag Videos',
 		platform: 'YouTube',
 		fields: [{ name: 'tag', label: 'Hashtag without #', pattern: '[\\w-]{1,100}' }],
+	},
+	{
+		id: 'youtube.playlists',
+		title: 'YouTube Channel Playlists',
+		platform: 'YouTube',
+		fields: [
+			{
+				name: 'channel',
+				label: 'YouTube channel ID starting with UC',
+				pattern: 'UC[A-Za-z0-9_-]{22}',
+			},
+		],
 	},
 	{
 		id: 'youtube.search',

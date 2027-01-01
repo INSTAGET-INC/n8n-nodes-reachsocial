@@ -1,8 +1,10 @@
 # Release notes
 
-## Unreleased
+## 0.6.0
 
-Add 54 single-action workflows and 13 research recipes for the published 0.5.0 node. Tag the five HTTP templates and five native examples. No node input or runtime changes.
+Add Reddit User Comments, Reddit User Posts, TikTok Video Search, TikTok User Search, Twitch Channel Clips, Twitch Profile, YouTube Channel Playlists. Each returns a single page. Existing keys keep their scopes.
+
+The library now covers all 61 read operations. It also includes 13 research recipes, five HTTP templates and five native examples, all tagged.
 
 ## 0.5.0
 
