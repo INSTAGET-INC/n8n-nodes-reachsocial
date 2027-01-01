@@ -1,5 +1,7 @@
 # ReachSocial for n8n
 
+Version 0.8.0 adds TikTok Transcript (numeric video ID as text) and YouTube Chapters (11-character video ID). Select the operation when creating your key.
+
 [![Verified on n8n Cloud](https://img.shields.io/badge/n8n_Cloud-verified-cc4535)](https://reachsocial.dev/integrations/n8n)
 
 Get public data from Instagram, TikTok, YouTube, Reddit, X, Facebook, Bluesky, Pinterest, Threads, Twitch, Crossref, OpenAlex, Wikipedia and Wikidata with one [ReachSocial](https://reachsocial.dev/) key. Paid credits are off by default.
@@ -79,7 +81,7 @@ Use **Threads User Media** with a handle without @. For **TikTok User Collection
 
 ## Workflows
 
-[Browse 85 single-action workflows and 13 multi-step recipes](library/README.md). Install the native ReachSocial node first. Choose a JSON file and use **Download raw file** on GitHub. Browse by platform and tags. Each recipe lists its maximum Free calls.
+[Browse 87 single-action workflows and 13 multi-step recipes](library/README.md). Install the native ReachSocial node first. Choose a JSON file and use **Download raw file** on GitHub. Browse by platform and tags. Each recipe lists its maximum Free calls.
 
 | Start here | What the workflow does |
 | --- | --- |
