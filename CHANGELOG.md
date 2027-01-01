@@ -1,5 +1,9 @@
 # Release notes
 
+## 0.5.0
+
+Add 12 first-page operations across seven platforms. Trending topics, popular Reddit posts and Twitch games require no input. Keep existing workflow fields and Free-only defaults.
+
 ## 0.4.0
 
 - Add Threads user media, TikTok user collections, comment replies and trending videos. Keep existing workflow inputs and Free-only defaults.

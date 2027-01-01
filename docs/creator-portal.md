@@ -61,7 +61,7 @@ For example, an agency can pass a list of Instagram profile URLs to Get Profile,
 
 A weekly export shows Studio A going from 5,000 to 5,200 followers and Studio B going from 2,000 to 2,180. Studio A gained more followers, while Studio B grew faster at 9% versus 4%. These names and numbers are fictional. The template ranks one snapshot per run. Compare two exports using the [weekly guide](https://reachsocial.dev/publications/n8n-instagram-weekly-growth?utm_source=n8n&utm_campaign=template).
 
-[Import the published workflow](https://github.com/INSTAGET-INC/n8n-nodes-reachsocial/releases/download/v0.4.0/instagram-competitor-tracker.json). For a first test, set one handle in Edit inputs. One successful lookup uses one free call. If the lookup times out, recover the saved key before running again.
+[Import the published workflow](https://github.com/INSTAGET-INC/n8n-nodes-reachsocial/releases/latest/download/instagram-competitor-tracker.json). For a first test, set one handle in Edit inputs. One successful lookup uses one free call. If the lookup times out, recover the saved key before running again.
 
 ## Release evidence for 0.4.0
 

@@ -6,4 +6,4 @@ Install [n8n-nodes-reachsocial](https://www.npmjs.com/package/n8n-nodes-reachsoc
 
 ## Try a weekly report
 
-[Download Instagram Competitor Tracker](https://github.com/INSTAGET-INC/n8n-nodes-reachsocial/releases/download/v0.4.0/instagram-competitor-tracker.json). Choose up to ten accounts, run the template and save the CSV. Repeat a week later to compare growth. The [walkthrough](https://reachsocial.dev/publications/n8n-instagram-weekly-growth?utm_source=n8n&utm_campaign=template) explains which fields to compare.
+[Download Instagram Competitor Tracker](https://github.com/INSTAGET-INC/n8n-nodes-reachsocial/releases/latest/download/instagram-competitor-tracker.json). Choose up to ten accounts, run the template and save the CSV. Repeat a week later to compare growth. The [walkthrough](https://reachsocial.dev/publications/n8n-instagram-weekly-growth?utm_source=n8n&utm_campaign=template) explains which fields to compare.

@@ -30,29 +30,32 @@ export const firstPages: FirstPage[] = [
 			},
 		],
 	},
+	{ id: 'bluesky.trending', title: 'Bluesky Trending Topics', platform: 'Bluesky', fields: [] },
 	{
 		id: 'bluesky.user_search',
 		title: 'Bluesky User Search',
 		platform: 'Bluesky',
+		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,160}' }],
+	},
+	{
+		id: 'instagram.location',
+		title: 'Instagram Location',
+		platform: 'Instagram',
 		fields: [
-			{
-				name: 'query',
-				label: 'Search text',
-				pattern: '[^\\x00-\\x1f\\x7f]{1,160}',
-			},
+			{ name: 'id', label: 'Instagram location or Facebook Places ID', pattern: '[0-9]{1,32}' },
 		],
+	},
+	{
+		id: 'instagram.reels_audio',
+		title: 'Instagram Reels by Audio',
+		platform: 'Instagram',
+		fields: [{ name: 'id', label: 'Instagram audio ID', pattern: '[0-9]{1,32}' }],
 	},
 	{
 		id: 'pinterest.pin',
 		title: 'Pinterest Pin',
 		platform: 'Pinterest',
-		fields: [
-			{
-				name: 'id',
-				label: 'Pin ID',
-				pattern: '[0-9]{1,32}',
-			},
-		],
+		fields: [{ name: 'id', label: 'Pin ID', pattern: '[0-9]{1,32}' }],
 	},
 	{
 		id: 'pinterest.profile',
@@ -67,27 +70,30 @@ export const firstPages: FirstPage[] = [
 		],
 	},
 	{
-		id: 'reddit.comment_search',
-		title: 'Reddit Comment Search',
-		platform: 'Reddit',
+		id: 'pinterest.user_boards',
+		title: 'Pinterest User Boards',
+		platform: 'Pinterest',
 		fields: [
 			{
-				name: 'query',
-				label: 'Search text',
-				pattern: '[^\\x00-\\x1f\\x7f]{1,160}',
+				name: 'handle',
+				label: 'Public account handle without @',
+				pattern: '[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}',
 			},
 		],
 	},
+	{
+		id: 'reddit.comment_search',
+		title: 'Reddit Comment Search',
+		platform: 'Reddit',
+		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,160}' }],
+	},
+	{ id: 'reddit.popular', title: 'Reddit Popular Posts', platform: 'Reddit', fields: [] },
 	{
 		id: 'reddit.subreddit',
 		title: 'Reddit Community',
 		platform: 'Reddit',
 		fields: [
-			{
-				name: 'community',
-				label: 'Community name without r/',
-				pattern: '[A-Za-z0-9_]{1,32}',
-			},
+			{ name: 'community', label: 'Community name without r/', pattern: '[A-Za-z0-9_]{1,32}' },
 		],
 	},
 	{
@@ -95,11 +101,7 @@ export const firstPages: FirstPage[] = [
 		title: 'Reddit Community Comments',
 		platform: 'Reddit',
 		fields: [
-			{
-				name: 'community',
-				label: 'Community name without r/',
-				pattern: '[A-Za-z0-9_]{1,32}',
-			},
+			{ name: 'community', label: 'Community name without r/', pattern: '[A-Za-z0-9_]{1,32}' },
 		],
 	},
 	{
@@ -107,11 +109,7 @@ export const firstPages: FirstPage[] = [
 		title: 'Reddit Community Posts',
 		platform: 'Reddit',
 		fields: [
-			{
-				name: 'community',
-				label: 'Community name without r/',
-				pattern: '[A-Za-z0-9_]{1,32}',
-			},
+			{ name: 'community', label: 'Community name without r/', pattern: '[A-Za-z0-9_]{1,32}' },
 		],
 	},
 	{
@@ -119,11 +117,50 @@ export const firstPages: FirstPage[] = [
 		title: 'Reddit Community Rules',
 		platform: 'Reddit',
 		fields: [
+			{ name: 'community', label: 'Community name without r/', pattern: '[A-Za-z0-9_]{1,32}' },
+		],
+	},
+	{
+		id: 'reddit.subreddit_search',
+		title: 'Reddit Community Search',
+		platform: 'Reddit',
+		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,160}' }],
+	},
+	{
+		id: 'threads.feed',
+		title: 'Threads User Posts',
+		platform: 'Threads',
+		fields: [
 			{
-				name: 'community',
-				label: 'Community name without r/',
-				pattern: '[A-Za-z0-9_]{1,32}',
+				name: 'handle',
+				label: 'Public account handle without @',
+				pattern: '[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}',
 			},
+		],
+	},
+	{
+		id: 'threads.media',
+		title: 'Threads User Media',
+		platform: 'Threads',
+		fields: [
+			{
+				name: 'handle',
+				label: 'Public account handle without @',
+				pattern: '[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}',
+			},
+		],
+	},
+	{
+		id: 'threads.post',
+		title: 'Threads Post',
+		platform: 'Threads',
+		fields: [
+			{
+				name: 'handle',
+				label: 'Public account handle without @',
+				pattern: '[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}',
+			},
+			{ name: 'code', label: 'Threads post code', pattern: '[A-Za-z0-9_-]{1,128}' },
 		],
 	},
 	{
@@ -139,16 +176,50 @@ export const firstPages: FirstPage[] = [
 		],
 	},
 	{
+		id: 'threads.search',
+		title: 'Threads Post Search',
+		platform: 'Threads',
+		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,160}' }],
+	},
+	{
+		id: 'tiktok.collections',
+		title: 'TikTok User Collections',
+		platform: 'TikTok',
+		fields: [{ name: 'id', label: 'Numeric TikTok user ID', pattern: '[0-9]{1,32}' }],
+	},
+	{
+		id: 'tiktok.comment_replies',
+		title: 'TikTok Comment Replies',
+		platform: 'TikTok',
+		fields: [
+			{ name: 'id', label: 'TikTok video ID', pattern: '[0-9]{1,32}' },
+			{ name: 'comment', label: 'Parent comment ID', pattern: '[0-9]{1,32}' },
+		],
+	},
+	{
+		id: 'tiktok.hashtag_search',
+		title: 'TikTok Hashtag Search',
+		platform: 'TikTok',
+		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,160}' }],
+	},
+	{
+		id: 'tiktok.trending_hashtags',
+		title: 'TikTok Trending Hashtags',
+		platform: 'TikTok',
+		fields: [{ name: 'country', label: 'Two-letter uppercase country code', pattern: '[A-Z]{2}' }],
+	},
+	{
+		id: 'tiktok.trending_videos',
+		title: 'TikTok Trending Videos',
+		platform: 'TikTok',
+		fields: [{ name: 'country', label: 'Two-letter uppercase country code', pattern: '[A-Z]{2}' }],
+	},
+	{ id: 'twitch.games', title: 'Twitch Games', platform: 'Twitch', fields: [] },
+	{
 		id: 'twitch.team',
 		title: 'Twitch Team',
 		platform: 'Twitch',
-		fields: [
-			{
-				name: 'slug',
-				label: 'Public team slug',
-				pattern: '[A-Za-z0-9_-]{1,120}',
-			},
-		],
+		fields: [{ name: 'slug', label: 'Public team slug', pattern: '[A-Za-z0-9_-]{1,120}' }],
 	},
 	{
 		id: 'twitch.videos',
@@ -172,92 +243,31 @@ export const firstPages: FirstPage[] = [
 				label: 'YouTube channel ID starting with UC',
 				pattern: 'UC[A-Za-z0-9_-]{22}',
 			},
-			{
-				name: 'query',
-				label: 'Search text',
-				pattern: '[^\\x00-\\x1f\\x7f]{1,160}',
-			},
+			{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,160}' },
 		],
 	},
 	{
 		id: 'youtube.comments',
 		title: 'YouTube Video Comments',
 		platform: 'YouTube',
-		fields: [
-			{
-				name: 'video',
-				label: 'YouTube video ID',
-				pattern: '[A-Za-z0-9_-]{11}',
-			},
-		],
+		fields: [{ name: 'video', label: 'YouTube video ID', pattern: '[A-Za-z0-9_-]{11}' }],
 	},
 	{
 		id: 'youtube.hashtag',
 		title: 'YouTube Hashtag Videos',
 		platform: 'YouTube',
-		fields: [
-			{
-				name: 'tag',
-				label: 'Hashtag without #',
-				pattern: '[\\w-]{1,100}',
-			},
-		],
+		fields: [{ name: 'tag', label: 'Hashtag without #', pattern: '[\\w-]{1,100}' }],
 	},
 	{
 		id: 'youtube.search',
 		title: 'YouTube Video Search',
 		platform: 'YouTube',
-		fields: [
-			{
-				name: 'query',
-				label: 'Search text',
-				pattern: '[^\\x00-\\x1f\\x7f]{1,160}',
-			},
-		],
+		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,160}' }],
 	},
 	{
 		id: 'youtube.suggestions',
 		title: 'YouTube Search Suggestions',
 		platform: 'YouTube',
-		fields: [
-			{
-				name: 'query',
-				label: 'Search text',
-				pattern: '[^\\x00-\\x1f\\x7f]{1,160}',
-			},
-		],
-	},
-	{
-		id: 'threads.media',
-		title: 'Threads User Media',
-		platform: 'Threads',
-		fields: [
-			{
-				name: 'handle',
-				label: 'Public account handle without @',
-				pattern: '[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}',
-			},
-		],
-	},
-	{
-		id: 'tiktok.collections',
-		title: 'TikTok User Collections',
-		platform: 'TikTok',
-		fields: [{ name: 'id', label: 'Numeric TikTok user ID', pattern: '[0-9]{1,32}' }],
-	},
-	{
-		id: 'tiktok.comment_replies',
-		title: 'TikTok Comment Replies',
-		platform: 'TikTok',
-		fields: [
-			{ name: 'id', label: 'TikTok video ID', pattern: '[0-9]{1,32}' },
-			{ name: 'comment', label: 'Parent comment ID', pattern: '[0-9]{1,32}' },
-		],
-	},
-	{
-		id: 'tiktok.trending_videos',
-		title: 'TikTok Trending Videos',
-		platform: 'TikTok',
-		fields: [{ name: 'country', label: 'Two-letter uppercase country code', pattern: '[A-Z]{2}' }],
+		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,160}' }],
 	},
 ];
