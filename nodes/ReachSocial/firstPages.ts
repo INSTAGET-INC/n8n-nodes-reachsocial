@@ -38,6 +38,66 @@ export const firstPages: FirstPage[] = [
 		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,160}' }],
 	},
 	{
+		id: 'crossref.affiliation_works',
+		title: 'Crossref Publications by Affiliation',
+		platform: 'Crossref',
+		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,100}' }],
+	},
+	{
+		id: 'crossref.author_works',
+		title: 'Crossref Publications by Author',
+		platform: 'Crossref',
+		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,100}' }],
+	},
+	{
+		id: 'crossref.books',
+		title: 'Crossref Book Search',
+		platform: 'Crossref',
+		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,100}' }],
+	},
+	{
+		id: 'crossref.conference_papers',
+		title: 'Crossref Conference Paper Search',
+		platform: 'Crossref',
+		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,100}' }],
+	},
+	{
+		id: 'crossref.datasets',
+		title: 'Crossref Dataset Search',
+		platform: 'Crossref',
+		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,100}' }],
+	},
+	{
+		id: 'crossref.journal_articles',
+		title: 'Crossref Journal Article Search',
+		platform: 'Crossref',
+		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,100}' }],
+	},
+	{
+		id: 'crossref.journal_works',
+		title: 'Crossref Journal Publications',
+		platform: 'Crossref',
+		fields: [{ name: 'issn', label: 'Journal ISSN', pattern: '[0-9]{4}-[0-9]{3}[0-9X]' }],
+	},
+	{
+		id: 'crossref.journals',
+		title: 'Crossref Journal Search',
+		platform: 'Crossref',
+		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,100}' }],
+	},
+	{
+		id: 'crossref.publishers',
+		title: 'Crossref Publisher Search',
+		platform: 'Crossref',
+		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,100}' }],
+	},
+	{
+		id: 'crossref.search',
+		title: 'Crossref Research Search',
+		platform: 'Crossref',
+		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,100}' }],
+	},
+	{
 		id: 'instagram.location',
 		title: 'Instagram Location',
 		platform: 'Instagram',
@@ -50,6 +110,48 @@ export const firstPages: FirstPage[] = [
 		title: 'Instagram Reels by Audio',
 		platform: 'Instagram',
 		fields: [{ name: 'id', label: 'Instagram audio ID', pattern: '[0-9]{1,32}' }],
+	},
+	{
+		id: 'openalex.funders',
+		title: 'OpenAlex Research Funder Search',
+		platform: 'OpenAlex',
+		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,100}' }],
+	},
+	{
+		id: 'openalex.institutions',
+		title: 'OpenAlex Institution Search',
+		platform: 'OpenAlex',
+		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,100}' }],
+	},
+	{
+		id: 'openalex.publication_trend',
+		title: 'OpenAlex Publication Counts by Year',
+		platform: 'OpenAlex',
+		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,100}' }],
+	},
+	{
+		id: 'openalex.publishers',
+		title: 'OpenAlex Publisher Search',
+		platform: 'OpenAlex',
+		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,100}' }],
+	},
+	{
+		id: 'openalex.sources',
+		title: 'OpenAlex Publication Source Search',
+		platform: 'OpenAlex',
+		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,100}' }],
+	},
+	{
+		id: 'openalex.topics',
+		title: 'OpenAlex Topic Search',
+		platform: 'OpenAlex',
+		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,100}' }],
+	},
+	{
+		id: 'openalex.works',
+		title: 'OpenAlex Paper Search',
+		platform: 'OpenAlex',
+		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,100}' }],
 	},
 	{
 		id: 'pinterest.pin',
@@ -290,6 +392,83 @@ export const firstPages: FirstPage[] = [
 				name: 'handle',
 				label: 'Public account handle without @',
 				pattern: '[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}',
+			},
+		],
+	},
+	{
+		id: 'wikidata.search',
+		title: 'Wikidata Entity Search',
+		platform: 'Wikidata',
+		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,100}' }],
+	},
+	{
+		id: 'wikidata.social_ids',
+		title: 'Wikidata Social Account Identifiers',
+		platform: 'Wikidata',
+		fields: [{ name: 'entity', label: 'Wikidata item ID', pattern: 'Q[1-9][0-9]{0,10}' }],
+	},
+	{
+		id: 'wikipedia.article_views',
+		title: 'English Wikipedia Daily Article Views',
+		platform: 'Wikipedia',
+		fields: [
+			{
+				name: 'article',
+				label: 'English Wikipedia page title',
+				pattern: "[A-Za-z0-9][A-Za-z0-9_ ()'-]{0,99}",
+			},
+			{
+				name: 'month',
+				label: 'UTC month (YYYYMM)',
+				pattern: '(?:201[5-9]|20[2-9][0-9])(?:0[1-9]|1[012])',
+			},
+		],
+	},
+	{
+		id: 'wikipedia.countries',
+		title: 'English Wikipedia Pageviews by Country',
+		platform: 'Wikipedia',
+		fields: [
+			{
+				name: 'month',
+				label: 'UTC month (YYYYMM)',
+				pattern: '(?:201[5-9]|20[2-9][0-9])(?:0[1-9]|1[012])',
+			},
+		],
+	},
+	{
+		id: 'wikipedia.devices',
+		title: 'English Wikipedia Daily Unique Devices',
+		platform: 'Wikipedia',
+		fields: [
+			{
+				name: 'month',
+				label: 'UTC month (YYYYMM)',
+				pattern: '(?:201[5-9]|20[2-9][0-9])(?:0[1-9]|1[012])',
+			},
+		],
+	},
+	{
+		id: 'wikipedia.top',
+		title: 'English Wikipedia Most Viewed Pages',
+		platform: 'Wikipedia',
+		fields: [
+			{
+				name: 'month',
+				label: 'UTC month (YYYYMM)',
+				pattern: '(?:201[5-9]|20[2-9][0-9])(?:0[1-9]|1[012])',
+			},
+		],
+	},
+	{
+		id: 'wikipedia.views',
+		title: 'English Wikipedia Daily Pageviews',
+		platform: 'Wikipedia',
+		fields: [
+			{
+				name: 'month',
+				label: 'UTC month (YYYYMM)',
+				pattern: '(?:201[5-9]|20[2-9][0-9])(?:0[1-9]|1[012])',
 			},
 		],
 	},

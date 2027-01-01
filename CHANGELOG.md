@@ -1,5 +1,9 @@
 # Release notes
 
+## 0.7.0
+
+Add 24 opt-in metadata actions across Wikipedia, Wikidata, Crossref and OpenAlex. Retain the existing authorization, recovery and Free-only defaults.
+
 ## 0.6.0
 
 Add Reddit User Comments, Reddit User Posts, TikTok Video Search, TikTok User Search, Twitch Channel Clips, Twitch Profile, YouTube Channel Playlists. Each returns a single page. Existing keys keep their scopes.
