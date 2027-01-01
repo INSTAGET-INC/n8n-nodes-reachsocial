@@ -2,6 +2,8 @@
 
 ## Review status
 
+Candidate 0.7.0 adds 24 metadata actions. Keep publication on hold until all actions appear in the live catalog. The workflow library requires a matching node version.
+
 The [n8n catalog](https://api.n8n.io/api/community-nodes?filters%5BnodeDescription%5D%5B%24containsi%5D=reachsocial) listed ReachSocial as published on n8n Cloud at 0.3.0 on January 1, 2027.
 
 [npm 0.6.0](https://www.npmjs.com/package/n8n-nodes-reachsocial/v/0.6.0) covers 61 read actions. Its archive matched the staged build and passed the n8n scanner. See the [GitHub release](https://github.com/INSTAGET-INC/n8n-nodes-reachsocial/releases/tag/v0.6.0). Cloud updates and workflow template reviews are separate.

@@ -2,7 +2,9 @@
 
 [![Verified on n8n Cloud](https://img.shields.io/badge/n8n_Cloud-verified-cc4535)](https://reachsocial.dev/integrations/n8n)
 
-Get public data from Instagram, TikTok, YouTube, Reddit, X, Facebook, Bluesky, Pinterest, Threads and Twitch with one [ReachSocial](https://reachsocial.dev/) key. Paid credits are off by default.
+Get public data from Instagram, TikTok, YouTube, Reddit, X, Facebook, Bluesky, Pinterest, Threads, Twitch, Crossref, OpenAlex, Wikipedia and Wikidata with one [ReachSocial](https://reachsocial.dev/) key. Paid credits are off by default.
+
+> The 24 research and readership actions require node 0.7.0. Keep data.attribution visible with your results. Check the [live catalog](https://reachsocial.dev/v1/services) before use.
 
 ## Installation
 
@@ -34,6 +36,30 @@ In self-hosted n8n, open **Settings → Community Nodes → Install** and enter 
 | TikTok | User Collections, Comment Replies, Trending Videos, Hashtag Search, Trending Hashtags, Video Search, User Search | User ID, video and comment IDs, query or country code |
 | Twitch | Team, Channel Videos, Games, Channel Clips, Profile | Team slug, handle or no input |
 | YouTube | Channel Video Search, Video Comments, Hashtag Videos, Video Search, Search Suggestions, Channel Playlists | Channel ID, channel ID and query, video ID, tag or query |
+| Crossref | Crossref Publications by Affiliation | `query` |
+| Crossref | Crossref Publications by Author | `query` |
+| Crossref | Crossref Book Search | `query` |
+| Crossref | Crossref Conference Paper Search | `query` |
+| Crossref | Crossref Dataset Search | `query` |
+| Crossref | Crossref Journal Article Search | `query` |
+| Crossref | Crossref Journal Publications | `issn` |
+| Crossref | Crossref Journal Search | `query` |
+| Crossref | Crossref Publisher Search | `query` |
+| Crossref | Crossref Research Search | `query` |
+| OpenAlex | OpenAlex Research Funder Search | `query` |
+| OpenAlex | OpenAlex Institution Search | `query` |
+| OpenAlex | OpenAlex Publication Counts by Year | `query` |
+| OpenAlex | OpenAlex Publisher Search | `query` |
+| OpenAlex | OpenAlex Publication Source Search | `query` |
+| OpenAlex | OpenAlex Topic Search | `query` |
+| OpenAlex | OpenAlex Paper Search | `query` |
+| Wikidata | Wikidata Entity Search | `query` |
+| Wikidata | Wikidata Social Account Identifiers | `entity` |
+| Wikipedia | English Wikipedia Daily Article Views | `article`, `month` |
+| Wikipedia | English Wikipedia Pageviews by Country | `month` |
+| Wikipedia | English Wikipedia Daily Unique Devices | `month` |
+| Wikipedia | English Wikipedia Most Viewed Pages | `month` |
+| Wikipedia | English Wikipedia Daily Pageviews | `month` |
 | Account | Get Balance, Recover Request | No input for balance, original request key for recovery |
 
 For **Instagram → Get Profile**, enter `https://www.instagram.com/instagram/`. Each input produces one paired output. A successful response includes `request_id`, `service`, `status`, `data`, `cached` and `meta`. The node returns `requestKey` for recovery. Read the follower count at `{{ $json.data.profile.counts.followers }}`. Missing metrics may be null.
@@ -47,13 +73,13 @@ Feeds accept 1–30 items and saved highlights accept 1–50. The node fetches o
 - For timeouts, connection errors or pending statuses, select **Account → Recover Request** and enter the original key. This checks the original request without a new execution. Retain the exact input and key until resolved. If the status requires reconciliation, contact [support](https://reachsocial.dev/contact).
 - Restarting a workflow from the trigger generates new UUIDs. Recover uncertain requests before restarting. Keep execution data private and configure retention in n8n.
 
-## Threads and TikTok first-page actions
+## Single-page actions
 
 Use **Threads User Media** with a handle without @. For **TikTok User Collections**, supply a numeric user ID. **TikTok Comment Replies** takes the video ID and parent comment ID. Store both as strings to preserve every digit. **TikTok Trending Videos** takes a two-letter uppercase country code such as JP.
 
 ## Workflows
 
-[Browse 61 single-action workflows and 13 multi-step recipes](library/README.md). Install the native ReachSocial node first. Choose a JSON file and use **Download raw file** on GitHub. Browse by platform and tags. Each recipe lists its maximum Free calls.
+[Browse 85 single-action workflows and 13 multi-step recipes](library/README.md). Install the native ReachSocial node first. Choose a JSON file and use **Download raw file** on GitHub. Browse by platform and tags. Each recipe lists its maximum Free calls.
 
 | Start here | What the workflow does |
 | --- | --- |
@@ -104,7 +130,7 @@ Compare the built picker with the public catalog before releasing. This reads se
 curl -fsS --max-time 30 https://reachsocial.dev/v1/services | node scripts/check-catalog.cjs
 ```
 
-The 41 additional operations return one page in `data.items`. Use a key scoped to the operation. Existing scopes stay unchanged. Keep IDs as strings.
+The 65 additional operations return one page in `data.items`. Use a key scoped to the operation. Existing scopes stay unchanged. Keep IDs as strings.
 
 Review [the API change checklist](AGENTS.md) when adding or changing an operation. See the [client guide](https://github.com/INSTAGET-INC/ReachSocial.dev/blob/main/docs/usage.md#use-n8n) for setup with the HTTP templates.
 

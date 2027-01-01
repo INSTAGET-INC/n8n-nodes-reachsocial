@@ -1,6 +1,6 @@
 # ReachSocial workflow library
 
-Pick one JSON file. Use **Import from File** in n8n, install **n8n-nodes-reachsocial 0.6.0** or later and select the same scoped ReachSocial credential on each ReachSocial node. [Create a key](https://reachsocial.dev/app?utm_source=github&utm_campaign=template#keys) for exactly the operations in the recipe. The five [HTTP workflows](../workflows/) work without this package.
+These 24 new metadata actions require matching server availability and a newly scoped key. Replace illustrative input values before execution. Pick one JSON file. Use **Import from File** in n8n, install **n8n-nodes-reachsocial 0.7.0** or later and select the same scoped ReachSocial credential on each ReachSocial node. [Create a key](https://reachsocial.dev/app?utm_source=github&utm_campaign=template#keys) for exactly the operations in the recipe. The five [HTTP workflows](../workflows/) work without this package.
 
 Edit the sample values before running. Numeric IDs stay strings. Replace placeholders with your own public targets. A recipe reads one page per operation. Its **Build report** node returns JSON, and **Download JSON** saves a copy for review. Each workflow includes tags in the JSON and setup note. If your editor drops tags on import, use the listed names. Filter by platform or purpose.
 
@@ -169,6 +169,33 @@ Use one unambiguous English name or ticker per run. For example, compare the sam
 | [Bluesky Trending Topics](actions/bluesky-trending.json) | 1 | bluesky, trending, starter |
 | [Bluesky User Search](actions/bluesky-user-search.json) | 1 | bluesky, user-search, starter |
 
+### Crossref
+
+| Workflow | Calls ≤ | Tags |
+| --- | ---: | --- |
+| [Crossref Publications by Affiliation](actions/crossref-affiliation-works.json) | 1 | crossref, affiliation-works, starter |
+| [Crossref Publications by Author](actions/crossref-author-works.json) | 1 | crossref, author-works, starter |
+| [Crossref Book Search](actions/crossref-books.json) | 1 | crossref, books, starter |
+| [Crossref Conference Paper Search](actions/crossref-conference-papers.json) | 1 | crossref, conference-papers, starter |
+| [Crossref Dataset Search](actions/crossref-datasets.json) | 1 | crossref, datasets, starter |
+| [Crossref Journal Article Search](actions/crossref-journal-articles.json) | 1 | crossref, journal-articles, starter |
+| [Crossref Journal Publications](actions/crossref-journal-works.json) | 1 | crossref, journal-works, starter |
+| [Crossref Journal Search](actions/crossref-journals.json) | 1 | crossref, journals, starter |
+| [Crossref Publisher Search](actions/crossref-publishers.json) | 1 | crossref, publishers, starter |
+| [Crossref Research Search](actions/crossref-search.json) | 1 | crossref, search, starter |
+
+### OpenAlex
+
+| Workflow | Calls ≤ | Tags |
+| --- | ---: | --- |
+| [OpenAlex Research Funder Search](actions/openalex-funders.json) | 1 | openalex, funders, starter |
+| [OpenAlex Institution Search](actions/openalex-institutions.json) | 1 | openalex, institutions, starter |
+| [OpenAlex Publication Counts by Year](actions/openalex-publication-trend.json) | 1 | openalex, publication-trend, starter |
+| [OpenAlex Publisher Search](actions/openalex-publishers.json) | 1 | openalex, publishers, starter |
+| [OpenAlex Publication Source Search](actions/openalex-sources.json) | 1 | openalex, sources, starter |
+| [OpenAlex Topic Search](actions/openalex-topics.json) | 1 | openalex, topics, starter |
+| [OpenAlex Paper Search](actions/openalex-works.json) | 1 | openalex, works, starter |
+
 ### Pinterest
 
 | Workflow | Calls ≤ | Tags |
@@ -196,3 +223,20 @@ Use one unambiguous English name or ticker per run. For example, compare the sam
 | [Twitch Profile](actions/twitch-profile.json) | 1 | twitch, profile, starter |
 | [Twitch Team](actions/twitch-team.json) | 1 | twitch, team, starter |
 | [Twitch Channel Videos](actions/twitch-videos.json) | 1 | twitch, videos, starter |
+
+### Wikidata
+
+| Workflow | Calls ≤ | Tags |
+| --- | ---: | --- |
+| [Wikidata Entity Search](actions/wikidata-search.json) | 1 | wikidata, search, starter |
+| [Wikidata Social Account Identifiers](actions/wikidata-social-ids.json) | 1 | wikidata, social-ids, starter |
+
+### Wikipedia
+
+| Workflow | Calls ≤ | Tags |
+| --- | ---: | --- |
+| [English Wikipedia Daily Article Views](actions/wikipedia-article-views.json) | 1 | wikipedia, article-views, starter |
+| [English Wikipedia Pageviews by Country](actions/wikipedia-countries.json) | 1 | wikipedia, countries, starter |
+| [English Wikipedia Daily Unique Devices](actions/wikipedia-devices.json) | 1 | wikipedia, devices, starter |
+| [English Wikipedia Most Viewed Pages](actions/wikipedia-top.json) | 1 | wikipedia, top, starter |
+| [English Wikipedia Daily Pageviews](actions/wikipedia-views.json) | 1 | wikipedia, views, starter |

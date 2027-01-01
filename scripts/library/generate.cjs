@@ -33,6 +33,11 @@ const posts = {
 	tiktok: 'https://www.tiktok.com/@tiktok/video/1234567890123456789',
 };
 const defaults = {
+	month: '202611',
+	article: 'Robotics',
+	entity: 'Q23548',
+	issn: '0028-0836',
+
 	id: '123456789',
 	comment: '123456789',
 	video: 'jNQXAC9IVRw',
@@ -55,8 +60,11 @@ for (const p of platforms.filter((p) => p.value !== 'account')) {
 	for (const [name, op] of p.actions) {
 		const sid = p.value + '.' + op;
 		const page = firstPages.find((s) => s.id === sid);
+
 		labels[sid] = page?.title || p.name + ' ' + name.replace(/^Get /, '');
-		if (page)
+		if (sid === 'crossref.author_works') inputs[sid] = { query: 'Darwin' };
+		else if (p.value === 'openalex') inputs[sid] = { query: 'open' };
+		else if (page)
 			inputs[sid] = Object.fromEntries(
 				page.fields.map(({ name: k }) => [k, k === 'handle' ? handles[p.value] : defaults[k]]),
 			);
