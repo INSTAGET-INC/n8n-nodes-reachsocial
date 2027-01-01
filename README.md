@@ -1,8 +1,12 @@
 # ReachSocial for n8n
 
+[![Verified on n8n Cloud](https://img.shields.io/badge/n8n_Cloud-verified-cc4535)](https://reachsocial.dev/integrations/n8n)
+
 Get public data from Instagram, TikTok, YouTube, Reddit, X, Facebook, Bluesky, Pinterest, Threads and Twitch with one [ReachSocial](https://reachsocial.dev/) key. Paid credits are off by default.
 
 ## Installation
+
+On **n8n Cloud**, select **+** on the canvas and search for **ReachSocial**. An owner or admin can install the verified node for the instance. If it is missing, enable **Verified Community Nodes** in the [Cloud admin panel](https://app.n8n.cloud/dashboard) and restart if needed. New actions may reach Cloud after npm.
 
 In self-hosted n8n, open **Settings → Community Nodes → Install** and enter [`n8n-nodes-reachsocial`](https://www.npmjs.com/package/n8n-nodes-reachsocial). Or [import a workflow](#workflows) using built-in nodes.
 

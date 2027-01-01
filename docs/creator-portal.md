@@ -2,9 +2,9 @@
 
 ## Review status
 
-Version 0.6.0 adds Reddit User Comments, Reddit User Posts, TikTok Video Search, TikTok User Search, Twitch Channel Clips, Twitch Profile, YouTube Channel Playlists. Check npm publication separately.
+The [n8n catalog](https://api.n8n.io/api/community-nodes?filters%5BnodeDescription%5D%5B%24containsi%5D=reachsocial) listed ReachSocial as published on n8n Cloud at 0.3.0 on January 1, 2027.
 
-n8n approved the 0.3.0 submission. Confirm editor availability separately. Version 0.5.0 is published on npm with 54 read actions. The [published build](https://github.com/INSTAGET-INC/n8n-nodes-reachsocial/releases/tag/v0.5.0) passed the n8n scanner. The node review and the workflow template review are separate.
+[npm 0.6.0](https://www.npmjs.com/package/n8n-nodes-reachsocial/v/0.6.0) covers 61 read actions. Its archive matched the staged build and passed the n8n scanner. See the [GitHub release](https://github.com/INSTAGET-INC/n8n-nodes-reachsocial/releases/tag/v0.6.0). Cloud updates and workflow template reviews are separate.
 
 ## Evidence collected on December 22, 2026
 
