@@ -1,6 +1,6 @@
 # Release notes
 
-## Unreleased
+## 0.5.0
 
 Add 12 first-page operations across seven platforms. Trending topics, popular Reddit posts and Twitch games require no input. Keep existing workflow fields and Free-only defaults.
 
