@@ -11,3 +11,5 @@ Install [n8n-nodes-reachsocial](https://www.npmjs.com/package/n8n-nodes-reachsoc
 ## Build a research workflow
 
 [Choose a tagged template](https://github.com/INSTAGET-INC/n8n-nodes-reachsocial/tree/main/library). Start with a single API or combine up to five calls. For social listening, compare product mentions, inspect source excerpts and export a snapshot. Each workflow uses a scoped key with paid credits disabled.
+
+With 0.8.0, enter the TikTok video ID as text to keep every digit, or use the 11-character YouTube video ID for chapters. Read start_ms from each returned item.

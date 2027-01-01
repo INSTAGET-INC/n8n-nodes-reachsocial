@@ -1,5 +1,9 @@
 # Release notes
 
+## 0.8.0
+
+Add TikTok Transcript and YouTube Chapters. Both take an ID and return one page of timestamped items. The tagged library covers 87 read operations. No changes to existing workflows, key scopes or Free-only defaults.
+
 ## 0.7.0
 
 Add 24 opt-in metadata actions across Wikipedia, Wikidata, Crossref and OpenAlex. Retain the existing authorization, recovery and Free-only defaults.
