@@ -66,9 +66,9 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "parameters": {
-        "content": "## Check TikTok engagement\nEdit Configure input and select a ReachSocial credential. Each run uses a new key and can spend one free call. For an uncertain result use Account → Recover Request with the original requestKey before running again. No automatic retries or external destinations.",
+        "content": "## Check TikTok engagement\nEdit Configure input and select a ReachSocial credential. Each run uses a new key and can spend one free call. For an uncertain result use Account → Recover Request with the original requestKey before running again. No automatic retries or external destinations.\n\n#reachsocial #free-only #tiktok #profile #native #native-tiktok-profile",
         "width": 780,
-        "height": 190,
+        "height": 250,
         "color": 5
       },
       "id": "4ef84454-83f7-4736-803d-474fcf800345",
@@ -115,5 +115,31 @@
   },
   "settings": {
     "executionOrder": "v1"
-  }
+  },
+  "tags": [
+    {
+      "id": "0f212f528ccf4da1",
+      "name": "reachsocial"
+    },
+    {
+      "id": "7084f08b53e3cfb8",
+      "name": "free-only"
+    },
+    {
+      "id": "dfddb3c1fcfbb4cb",
+      "name": "tiktok"
+    },
+    {
+      "id": "f0a4d5ce9239af9b",
+      "name": "profile"
+    },
+    {
+      "id": "7f21b45cc9881031",
+      "name": "native"
+    },
+    {
+      "id": "eceb98b72a8b6b94",
+      "name": "native-tiktok-profile"
+    }
+  ]
 }

@@ -5,7 +5,14 @@
   "license": "MIT",
   "homepage": "https://github.com/INSTAGET-INC/n8n-nodes-reachsocial#readme",
   "keywords": [
-    "n8n-community-node-package"
+    "n8n-community-node-package",
+    "reachsocial",
+    "n8n",
+    "social-media",
+    "social-listening",
+    "social-media-analytics",
+    "workflow-templates",
+    "sentiment-analysis"
   ],
   "author": {
     "name": "INSTAGET Inc.",
@@ -22,7 +29,8 @@
     "dev": "n8n-node dev",
     "lint": "n8n-node lint",
     "lint:fix": "n8n-node lint --fix",
-    "test": "node --test tests/*.test.cjs"
+    "test": "node --test tests/*.test.cjs",
+    "workflows": "node scripts/library/generate.cjs"
   },
   "files": [
     "dist/credentials",

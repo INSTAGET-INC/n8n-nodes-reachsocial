@@ -1,0 +1,141 @@
+{
+  "name": "Instagram Reels by Audio",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "id": "0f212f528ccf4da1",
+      "name": "reachsocial"
+    },
+    {
+      "id": "7084f08b53e3cfb8",
+      "name": "free-only"
+    },
+    {
+      "id": "bcb5a18bc8e1de29",
+      "name": "instagram"
+    },
+    {
+      "id": "9d3de14d65dfd52f",
+      "name": "reels-audio"
+    },
+    {
+      "id": "0721e4c6ad2fde99",
+      "name": "starter"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a6bd1d64d57f777d",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        340
+      ]
+    },
+    {
+      "id": "ec1d87526d5e2faf",
+      "name": "Edit inputs",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"id\": \"123456789\"\n}",
+        "options": {}
+      },
+      "position": [
+        240,
+        340
+      ]
+    },
+    {
+      "id": "fde5fb4c0906f684",
+      "name": "Save key 1",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "parameters": {
+        "action": "generate",
+        "encodingType": "uuid",
+        "dataPropertyName": "requestKey"
+      },
+      "position": [
+        480,
+        340
+      ]
+    },
+    {
+      "id": "1fb15289f6bb5226",
+      "name": "1 · Instagram Reels by Audio",
+      "type": "n8n-nodes-reachsocial.reachSocial",
+      "typeVersion": 1,
+      "parameters": {
+        "resource": "instagram",
+        "operation": "reels_audio",
+        "requestKey": "={{ $json.requestKey }}",
+        "allowPaidCredits": false,
+        "id": "={{ $json.id }}"
+      },
+      "position": [
+        720,
+        340
+      ],
+      "retryOnFail": false
+    },
+    {
+      "id": "6ab6326c7a522283",
+      "name": "Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "content": "## Instagram Reels by Audio\n[See inputs and result fields](https://reachsocial.dev/services/instagram.reels_audio?utm_source=n8n&utm_campaign=template). Review data in the last node.\n\nReplace the samples in **Edit inputs**. Keep IDs as strings. Select a ReachSocial API credential on each ReachSocial node. Up to 1 free call. For a timeout or pending result use Account → Recover Request with the matching UUID from **Save key** before restarting.\n\n[Create a scoped key](https://reachsocial.dev/app?utm_source=n8n&utm_campaign=template#keys) · #reachsocial #free-only #instagram #reels-audio #starter",
+        "width": 930,
+        "height": 280,
+        "color": 5
+      }
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Edit inputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit inputs": {
+      "main": [
+        [
+          {
+            "node": "Save key 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save key 1": {
+      "main": [
+        [
+          {
+            "node": "1 · Instagram Reels by Audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "name": "YouTube Video Comments",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "id": "0f212f528ccf4da1",
+      "name": "reachsocial"
+    },
+    {
+      "id": "7084f08b53e3cfb8",
+      "name": "free-only"
+    },
+    {
+      "id": "cacb2a85d6765da3",
+      "name": "youtube"
+    },
+    {
+      "id": "b8e8fd34f3306668",
+      "name": "comments"
+    },
+    {
+      "id": "0721e4c6ad2fde99",
+      "name": "starter"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "95596c661aea787b",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        340
+      ]
+    },
+    {
+      "id": "36670178d2290440",
+      "name": "Edit inputs",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"video\": \"jNQXAC9IVRw\"\n}",
+        "options": {}
+      },
+      "position": [
+        240,
+        340
+      ]
+    },
+    {
+      "id": "6042ee0c5956bddb",
+      "name": "Save key 1",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "parameters": {
+        "action": "generate",
+        "encodingType": "uuid",
+        "dataPropertyName": "requestKey"
+      },
+      "position": [
+        480,
+        340
+      ]
+    },
+    {
+      "id": "1126202558fa1cfd",
+      "name": "1 · YouTube Video Comments",
+      "type": "n8n-nodes-reachsocial.reachSocial",
+      "typeVersion": 1,
+      "parameters": {
+        "resource": "youtube",
+        "operation": "comments",
+        "requestKey": "={{ $json.requestKey }}",
+        "allowPaidCredits": false,
+        "video": "={{ $json.video }}"
+      },
+      "position": [
+        720,
+        340
+      ],
+      "retryOnFail": false
+    },
+    {
+      "id": "bfa3da9609b656a0",
+      "name": "Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "content": "## YouTube Video Comments\n[See inputs and result fields](https://reachsocial.dev/services/youtube.comments?utm_source=n8n&utm_campaign=template). Review data in the last node.\n\nReplace the samples in **Edit inputs**. Keep IDs as strings. Select a ReachSocial API credential on each ReachSocial node. Up to 1 free call. For a timeout or pending result use Account → Recover Request with the matching UUID from **Save key** before restarting.\n\n[Create a scoped key](https://reachsocial.dev/app?utm_source=n8n&utm_campaign=template#keys) · #reachsocial #free-only #youtube #comments #starter",
+        "width": 930,
+        "height": 280,
+        "color": 5
+      }
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Edit inputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit inputs": {
+      "main": [
+        [
+          {
+            "node": "Save key 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save key 1": {
+      "main": [
+        [
+          {
+            "node": "1 · YouTube Video Comments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

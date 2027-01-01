@@ -141,9 +141,9 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "parameters": {
-        "content": "## 3. Review the output\nDownload the file from the final node. If interrupted, save the UUID from **Generate request keys** and use account recovery. Restarting generates new keys and can consume additional free calls.",
+        "content": "## 3. Review the output\nDownload the file from the final node. If interrupted, save the UUID from **Generate request keys** and use account recovery. Restarting generates new keys and can consume additional free calls.\n\n#reachsocial #free-only #instagram #profile #native #native-instagram",
         "width": 530,
-        "height": 195,
+        "height": 255,
         "color": 6
       },
       "id": "8aab5ca8-a78a-50d8-a10a-8fe89aca2045",
@@ -223,5 +223,31 @@
   },
   "settings": {
     "executionOrder": "v1"
-  }
+  },
+  "tags": [
+    {
+      "id": "0f212f528ccf4da1",
+      "name": "reachsocial"
+    },
+    {
+      "id": "7084f08b53e3cfb8",
+      "name": "free-only"
+    },
+    {
+      "id": "bcb5a18bc8e1de29",
+      "name": "instagram"
+    },
+    {
+      "id": "f0a4d5ce9239af9b",
+      "name": "profile"
+    },
+    {
+      "id": "7f21b45cc9881031",
+      "name": "native"
+    },
+    {
+      "id": "961a77bee11140e5",
+      "name": "native-instagram"
+    }
+  ]
 }

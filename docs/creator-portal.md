@@ -2,7 +2,7 @@
 
 ## Review status
 
-n8n approved the 0.3.0 submission. Confirm editor availability separately. Version 0.4.0 is published on npm with four additional read actions. The node review and the workflow template review are separate.
+n8n approved the 0.3.0 submission. Confirm editor availability separately. Version 0.5.0 is published on npm with 54 read actions. The [published build](https://github.com/INSTAGET-INC/n8n-nodes-reachsocial/releases/tag/v0.5.0) passed the n8n scanner. The node review and the workflow template review are separate.
 
 ## Evidence collected on December 22, 2026
 
@@ -67,3 +67,14 @@ A weekly export shows Studio A going from 5,000 to 5,200 followers and Studio B 
 
 The published [npm package](https://www.npmjs.com/package/n8n-nodes-reachsocial/v/0.4.0) matched the staged archive and passed the n8n community scanner.
 [Release downloads](https://github.com/INSTAGET-INC/n8n-nodes-reachsocial/releases/tag/v0.4.0) and [provenance](https://search.sigstore.dev/?logIndex=4659261401) are public.
+
+## Additional template candidates
+
+Use the [recipe index](../library/README.md#recipes) for per-template descriptions, tags and call limits. Select the matching JSON and include its actual platform and task tags. Each template needs its own review. Confirm the native node is available to the target audience before submission.
+
+| Template | Suggested tags | Reviewer check |
+| --- | --- | --- |
+| Brand monitor | social listening, sentiment, Reddit, Threads | Compare two snapshots for one product. Inspect mixed and unclassified samples. |
+| Market mood | research, markets, sentiment, YouTube, Reddit, Threads | Confirm that thin coverage suppresses a combined score and that no trade is executed. |
+| YouTube research | YouTube, comments, captions, content planning | Trace a question to its timestamp and check for unmatched questions. |
+| Creator benchmark | creator research, analytics, reporting | Verify missing metrics stay null and accounts match. |
