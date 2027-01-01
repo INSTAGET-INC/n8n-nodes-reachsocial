@@ -1,5 +1,7 @@
 # ReachSocial workflow library
 
+Version 0.8.0 adds TikTok Transcript (numeric video ID as text) and YouTube Chapters (11-character video ID). Select the operation when creating your key.
+
 These 24 new metadata actions require matching server availability and a newly scoped key. Replace illustrative input values before execution. Pick one JSON file. Use **Import from File** in n8n, install **n8n-nodes-reachsocial 0.7.0** or later and select the same scoped ReachSocial credential on each ReachSocial node. [Create a key](https://reachsocial.dev/app?utm_source=github&utm_campaign=template#keys) for exactly the operations in the recipe. The five [HTTP workflows](../workflows/) work without this package.
 
 Edit the sample values before running. Numeric IDs stay strings. Replace placeholders with your own public targets. A recipe reads one page per operation. Its **Build report** node returns JSON, and **Download JSON** saves a copy for review. Each workflow includes tags in the JSON and setup note. If your editor drops tags on import, use the listed names. Filter by platform or purpose.
@@ -133,6 +135,7 @@ Use one unambiguous English name or ticker per run. For example, compare the sam
 | [TikTok Comment Replies](actions/tiktok-comment-replies.json) | 1 | tiktok, comment-replies, starter |
 | [TikTok Hashtag Search](actions/tiktok-hashtag-search.json) | 1 | tiktok, hashtag-search, starter |
 | [TikTok Video Search](actions/tiktok-search.json) | 1 | tiktok, search, starter |
+| [TikTok Transcript](actions/tiktok-transcript.json) | 1 | tiktok, transcript, starter |
 | [TikTok Trending Hashtags](actions/tiktok-trending-hashtags.json) | 1 | tiktok, trending-hashtags, starter |
 | [TikTok Trending Videos](actions/tiktok-trending-videos.json) | 1 | tiktok, trending-videos, starter |
 | [TikTok User Search](actions/tiktok-user-search.json) | 1 | tiktok, user-search, starter |
@@ -154,6 +157,7 @@ Use one unambiguous English name or ticker per run. For example, compare the sam
 | [YouTube Transcript](actions/youtube-transcript.json) | 1 | youtube, transcript, starter |
 | [YouTube Video](actions/youtube-video.json) | 1 | youtube, video, starter |
 | [YouTube Channel Video Search](actions/youtube-channel-search.json) | 1 | youtube, channel-search, starter |
+| [YouTube Chapters](actions/youtube-chapters.json) | 1 | youtube, chapters, starter |
 | [YouTube Video Comments](actions/youtube-comments.json) | 1 | youtube, comments, starter |
 | [YouTube Hashtag Videos](actions/youtube-hashtag.json) | 1 | youtube, hashtag, starter |
 | [YouTube Channel Playlists](actions/youtube-playlists.json) | 1 | youtube, playlists, starter |

@@ -335,6 +335,12 @@ export const firstPages: FirstPage[] = [
 		fields: [{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,160}' }],
 	},
 	{
+		id: 'tiktok.transcript',
+		title: 'TikTok Transcript',
+		platform: 'TikTok',
+		fields: [{ name: 'id', label: 'Numeric TikTok video ID', pattern: '[0-9]{1,32}' }],
+	},
+	{
 		id: 'tiktok.trending_hashtags',
 		title: 'TikTok Trending Hashtags',
 		platform: 'TikTok',
@@ -484,6 +490,12 @@ export const firstPages: FirstPage[] = [
 			},
 			{ name: 'query', label: 'Search text', pattern: '[^\\x00-\\x1f\\x7f]{1,160}' },
 		],
+	},
+	{
+		id: 'youtube.chapters',
+		title: 'YouTube Chapters',
+		platform: 'YouTube',
+		fields: [{ name: 'video', label: 'YouTube video ID', pattern: '[A-Za-z0-9_-]{11}' }],
 	},
 	{
 		id: 'youtube.comments',

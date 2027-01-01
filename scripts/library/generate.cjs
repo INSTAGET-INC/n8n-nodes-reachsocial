@@ -141,7 +141,7 @@ function make(file, title, ops, config, topics, description, kind) {
 		if (!firstPages.some((s) => s.id === sid)) {
 			if (['feed', 'highlight'].includes(operation)) params.maxItems = 10;
 			if (['comments', 'search'].includes(operation) || sid === 'tiktok.feed') params.cursor = '';
-			if (operation === 'transcript') params.language = '';
+			if (sid === 'youtube.transcript') params.language = '';
 		}
 		add(names[i], 'n8n-nodes-reachsocial.reachSocial', 1, params).retryOnFail = false;
 	}
