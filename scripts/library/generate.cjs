@@ -49,6 +49,7 @@ const handles = {
 	threads: 'instagram',
 	pinterest: 'pinterest',
 	twitch: 'twitch',
+	reddit: 'reddit',
 };
 for (const p of platforms.filter((p) => p.value !== 'account')) {
 	for (const [name, op] of p.actions) {

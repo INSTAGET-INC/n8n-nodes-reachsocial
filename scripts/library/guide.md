@@ -1,6 +1,6 @@
 # ReachSocial workflow library
 
-Pick one JSON file. Use **Import from File** in n8n, install **n8n-nodes-reachsocial 0.5.0** or later and select the same scoped ReachSocial credential on each ReachSocial node. [Create a key](https://reachsocial.dev/app?utm_source=github&utm_campaign=template#keys) for exactly the operations in the recipe. The five [HTTP workflows](../workflows/) work without this package.
+Pick one JSON file. Use **Import from File** in n8n, install **n8n-nodes-reachsocial 0.6.0** or later and select the same scoped ReachSocial credential on each ReachSocial node. [Create a key](https://reachsocial.dev/app?utm_source=github&utm_campaign=template#keys) for exactly the operations in the recipe. The five [HTTP workflows](../workflows/) work without this package.
 
 Edit the sample values before running. Numeric IDs stay strings. Replace placeholders with your own public targets. A recipe reads one page per operation. Its **Build report** node returns JSON, and **Download JSON** saves a copy for review. Each workflow includes tags in the JSON and setup note. If your editor drops tags on import, use the listed names. Filter by platform or purpose.
 

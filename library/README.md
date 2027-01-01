@@ -1,6 +1,6 @@
 # ReachSocial workflow library
 
-Pick one JSON file. Use **Import from File** in n8n, install **n8n-nodes-reachsocial 0.5.0** or later and select the same scoped ReachSocial credential on each ReachSocial node. [Create a key](https://reachsocial.dev/app?utm_source=github&utm_campaign=template#keys) for exactly the operations in the recipe. The five [HTTP workflows](../workflows/) work without this package.
+Pick one JSON file. Use **Import from File** in n8n, install **n8n-nodes-reachsocial 0.6.0** or later and select the same scoped ReachSocial credential on each ReachSocial node. [Create a key](https://reachsocial.dev/app?utm_source=github&utm_campaign=template#keys) for exactly the operations in the recipe. The five [HTTP workflows](../workflows/) work without this package.
 
 Edit the sample values before running. Numeric IDs stay strings. Replace placeholders with your own public targets. A recipe reads one page per operation. Its **Build report** node returns JSON, and **Download JSON** saves a copy for review. Each workflow includes tags in the JSON and setup note. If your editor drops tags on import, use the listed names. Filter by platform or purpose.
 
@@ -118,6 +118,8 @@ Use one unambiguous English name or ticker per run. For example, compare the sam
 | [Reddit Community Posts](actions/reddit-subreddit-feed.json) | 1 | reddit, subreddit-feed, starter |
 | [Reddit Community Rules](actions/reddit-subreddit-rules.json) | 1 | reddit, subreddit-rules, starter |
 | [Reddit Community Search](actions/reddit-subreddit-search.json) | 1 | reddit, subreddit-search, starter |
+| [Reddit User Comments](actions/reddit-user-comments.json) | 1 | reddit, user-comments, starter |
+| [Reddit User Posts](actions/reddit-user-posts.json) | 1 | reddit, user-posts, starter |
 
 ### TikTok
 
@@ -130,8 +132,10 @@ Use one unambiguous English name or ticker per run. For example, compare the sam
 | [TikTok User Collections](actions/tiktok-collections.json) | 1 | tiktok, collections, starter |
 | [TikTok Comment Replies](actions/tiktok-comment-replies.json) | 1 | tiktok, comment-replies, starter |
 | [TikTok Hashtag Search](actions/tiktok-hashtag-search.json) | 1 | tiktok, hashtag-search, starter |
+| [TikTok Video Search](actions/tiktok-search.json) | 1 | tiktok, search, starter |
 | [TikTok Trending Hashtags](actions/tiktok-trending-hashtags.json) | 1 | tiktok, trending-hashtags, starter |
 | [TikTok Trending Videos](actions/tiktok-trending-videos.json) | 1 | tiktok, trending-videos, starter |
+| [TikTok User Search](actions/tiktok-user-search.json) | 1 | tiktok, user-search, starter |
 
 ### X
 
@@ -152,6 +156,7 @@ Use one unambiguous English name or ticker per run. For example, compare the sam
 | [YouTube Channel Video Search](actions/youtube-channel-search.json) | 1 | youtube, channel-search, starter |
 | [YouTube Video Comments](actions/youtube-comments.json) | 1 | youtube, comments, starter |
 | [YouTube Hashtag Videos](actions/youtube-hashtag.json) | 1 | youtube, hashtag, starter |
+| [YouTube Channel Playlists](actions/youtube-playlists.json) | 1 | youtube, playlists, starter |
 | [YouTube Video Search](actions/youtube-search.json) | 1 | youtube, search, starter |
 | [YouTube Search Suggestions](actions/youtube-suggestions.json) | 1 | youtube, suggestions, starter |
 
@@ -186,6 +191,8 @@ Use one unambiguous English name or ticker per run. For example, compare the sam
 
 | Workflow | Calls ≤ | Tags |
 | --- | ---: | --- |
+| [Twitch Channel Clips](actions/twitch-clips.json) | 1 | twitch, clips, starter |
 | [Twitch Games](actions/twitch-games.json) | 1 | twitch, games, starter |
+| [Twitch Profile](actions/twitch-profile.json) | 1 | twitch, profile, starter |
 | [Twitch Team](actions/twitch-team.json) | 1 | twitch, team, starter |
 | [Twitch Channel Videos](actions/twitch-videos.json) | 1 | twitch, videos, starter |
